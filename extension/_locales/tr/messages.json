@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: Google Meet için çevirmen"
+  },
+  "extDescription": {
+    "message": "Google Meet'te kendi dilinizde konuşun. Canlı altyazı ve çevrilmiş ses, tamamen bilgisayarınızda hazırlanır."
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "reloadPage": {
+    "message": "Sayfayı yenile"
+  },
+  "theirLanguage": {
+    "message": "Karşı tarafın dili"
+  },
+  "myLanguage": {
+    "message": "Benim dilim"
+  },
+  "swap": {
+    "message": "Dillerin yerini değiştir"
+  },
+  "searchLanguage": {
+    "message": "Dil ara"
+  },
+  "noLanguage": {
+    "message": "Böyle bir dil bulunamadı"
+  },
+  "speakOut": {
+    "message": "Benim yerime konuş"
+  },
+  "speakOutHint": {
+    "message": "Karşı taraf sizi kendi dilinde duyar."
+  },
+  "readAloud": {
+    "message": "Bana oku"
+  },
+  "readAloudHint": {
+    "message": "Onların sözlerini kendi dilinizde duyarsınız."
+  },
+  "start": {
+    "message": "Çeviriyi başlat"
+  },
+  "captionsNote": {
+    "message": "Altyazı görüşmede her zaman görünür."
+  },
+  "unsupported": {
+    "message": "MeetVoice için bilgisayarda güncel bir Chrome ya da Brave gerekir."
+  },
+  "setupLead": {
+    "message": "Bir kez indirin, sonra görüşmeleriniz bu bilgisayarda çevrilsin."
+  },
+  "setupButton": {
+    "message": "Kurulumu yap"
+  },
+  "packLead": {
+    "message": "Bu iki dilin çevirisi henüz bu bilgisayarda yok."
+  },
+  "problemNotMeet": {
+    "message": "MeetVoice, Google Meet görüşmelerinde çalışır."
+  },
+  "openMeet": {
+    "message": "Google Meet'i aç"
+  },
+  "problemNoCall": {
+    "message": "Önce görüşmeye katılın, sonra MeetVoice'u yeniden açın."
+  },
+  "problemReload": {
+    "message": "Meet sayfasını bir kez yenileyin, sonra yeniden başlatın."
+  },
+  "problemStart": {
+    "message": "Çeviri başlatılamadı. Meet sayfasını yenileyip tekrar deneyin."
+  },
+  "problemPack": {
+    "message": "Bu dillerin çevirisi eksik. Ayarları açıp indirin."
+  },
+  "problemModels": {
+    "message": "Konuşma modelleri yüklenemedi. Ayarları açıp yeniden indirin."
+  },
+  "problemStopped": {
+    "message": "Çeviri durdu. Karşı taraf yine kendi sesinizi duyuyor. MeetVoice'u açıp yeniden başlatın."
+  },
+  "running": {
+    "message": "Çevriliyor"
+  },
+  "preparing": {
+    "message": "Hazırlanıyor, bir dakika"
+  },
+  "mutedNote": {
+    "message": "Meet'te sesiniz kapalı, bu yüzden sözleriniz çevrilmiyor."
+  },
+  "noMicrophoneNote": {
+    "message": "MeetVoice'un mikrofon izni yok. Karşı taraf sizi kendi sesinizle duyuyor."
+  },
+  "allowMicrophone": {
+    "message": "Mikrofona izin ver"
+  },
+  "goToCall": {
+    "message": "Görüşmeye git"
+  },
+  "linesEmpty": {
+    "message": "Görüşmedeki her cümle, çevirisiyle birlikte burada görünür."
+  },
+  "listening": {
+    "message": "Dinleniyor"
+  },
+  "stop": {
+    "message": "Durdur"
+  },
+  "lineTranslating": {
+    "message": "Çevriliyor…"
+  },
+  "lineFailed": {
+    "message": "Bu cümle çevrilemedi."
+  },
+  "they": {
+    "message": "Karşı taraf"
+  },
+  "you": {
+    "message": "Siz"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: bu dillerin çevirisi eksik."
+  },
+  "captionFailed": {
+    "message": "MeetVoice: bu cümle çevrilemedi."
+  },
+  "captionBehind": {
+    "message": "MeetVoice: konuşma bu bilgisayardan hızlı. Bazı cümleler atlandı."
+  },
+  "setupHeading": {
+    "message": "MeetVoice'u kurun"
+  },
+  "settingsHeading": {
+    "message": "MeetVoice ayarları"
+  },
+  "setupIntro": {
+    "message": "Dillerinizi seçin ve tek bir düğmeye basın. Sonrasında her görüşme tek tıkla hazır."
+  },
+  "choicesTitle": {
+    "message": "Görüşmeleriniz"
+  },
+  "voiceTitle": {
+    "message": "Karşı tarafın duyacağı ses"
+  },
+  "voiceFemale": {
+    "message": "Kadın"
+  },
+  "voiceMale": {
+    "message": "Erkek"
+  },
+  "voiceNote": {
+    "message": "Bu bir bilgisayar sesidir. Karşı tarafa çevirmen kullandığınızı söyleyin."
+  },
+  "partsTitle": {
+    "message": "MeetVoice'a gerekenler"
+  },
+  "partModels": {
+    "message": "Konuşma modelleri"
+  },
+  "partTranslation": {
+    "message": "Çeviri"
+  },
+  "partMicrophone": {
+    "message": "Mikrofon"
+  },
+  "partSize": {
+    "message": "Yaklaşık $VALUE$ MB, yalnız bir kez",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "Hazır"
+  },
+  "partProgress": {
+    "message": "İndiriliyor: %$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "Tarayıcınız bir kez sorar."
+  },
+  "microphoneBlocked": {
+    "message": "Tarayıcı mikrofonu engelliyor. Adresin yanındaki simgeye tıklayıp izin verin, sonra tekrar deneyin."
+  },
+  "microphoneNone": {
+    "message": "Mikrofon bulunamadı. Bir mikrofon bağlayıp tekrar deneyin."
+  },
+  "downloadAll": {
+    "message": "İndir ve bitir"
+  },
+  "downloadTranslation": {
+    "message": "Çeviriyi indir"
+  },
+  "downloadFailed": {
+    "message": "İndirme yarıda kaldı. Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "noSpace": {
+    "message": "Yeterli boş yer yok. MeetVoice için yaklaşık $VALUE$ MB gerekir.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "İndirme bitene kadar bu sayfayı açık tutun."
+  },
+  "readyTitle": {
+    "message": "Her şey hazır"
+  },
+  "readyLead": {
+    "message": "Bir Google Meet görüşmesine katılın, MeetVoice simgesine tıklayın ve başlatın."
+  },
+  "shortcutHint": {
+    "message": "Kısayol: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "Konuşma bu bilgisayarda tanınır ve çevrilir. Hesap yok, bulut yok, kayıt yok."
+  }
+}

@@ -1,0 +1,13 @@
+MeetVoice übersetzt beide Seiten eines Anrufs in Google Meet, auf Ihrem eigenen Computer.
+
+• Sie verstehen die anderen: Jeder Satz erscheint als Untertitel in Ihrer Sprache, darunter das Original. Auf Wunsch liest MeetVoice ihn vor.
+• Die anderen verstehen Sie: Ist „Für mich sprechen“ eingeschaltet, sind Ihre Worte in der Sprache der anderen zu hören, mit einer Computerstimme.
+• 29 Sprachen, aus jeder in jede andere.
+• Eine Seite zum Einrichten, ein Knopf, ein Download. Danach startet jeder Anruf mit einem Klick oder mit Alt+Umschalt+M.
+• MeetVoice folgt dem Anruf: Sind Sie in Meet stummgeschaltet, wird nichts übersetzt. Verlassen Sie den Anruf, hört MeetVoice auf.
+
+Von Anfang an privat: Sprache wird in Ihrem Browser erkannt, übersetzt und gesprochen. Kein Konto, keine Cloud, keine Aufnahme.
+
+Gut zu wissen: Die Sprachmodelle werden einmal geladen, etwa 764 MB mit einem aktuellen Grafikchip, sonst etwa 284 MB. Für die Übersetzung Ihrer beiden Sprachen kommen 44 bis 258 MB dazu. Verwenden Sie Kopfhörer. Sagen Sie den anderen, dass sie eine Computerstimme hören. Übersetzungen können falsch sein. Verlassen Sie sich nicht darauf, wo ein Fehler schadet.
+
+MeetVoice wird nicht von Google hergestellt oder unterstützt.

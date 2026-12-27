@@ -1,0 +1,28 @@
+{
+  "name": "meetvoice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-way speech translation for Google Meet, made on your own computer.",
+  "homepage": "https://github.com/soft-ai-solutions/meetvoice",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/bundle-extension.mjs",
+    "package": "node scripts/package-extension.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "node --test test/unit/*.test.mjs",
+    "test:e2e": "node test/e2e/run.mjs",
+    "check": "npm run lint && npm test && npm run test:e2e && npm run package",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "playwright": "^1.64.1"
+  }
+}

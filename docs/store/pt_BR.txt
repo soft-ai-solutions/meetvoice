@@ -1,0 +1,13 @@
+O MeetVoice traduz os dois lados de uma chamada do Google Meet, no seu próprio computador.
+
+• Você entende os outros: cada frase aparece como legenda no seu idioma, com o original embaixo. O MeetVoice também pode ler para você.
+• Os outros entendem você: com "Falar por mim" ativado, eles ouvem suas palavras no idioma deles, com uma voz de computador.
+• 29 idiomas, de qualquer um para qualquer outro.
+• Uma página de configuração, um botão, um download. Depois, cada chamada começa com um clique ou com Alt+Shift+M.
+• Ele acompanha a chamada: se você desativar o microfone no Meet, não é traduzido; se sair da chamada, o MeetVoice para.
+
+Privado desde o início: a fala é reconhecida, traduzida e lida dentro do seu navegador. Sem conta, sem nuvem, sem gravação.
+
+Bom saber: os modelos de voz são baixados uma única vez, cerca de 764 MB com um chip gráfico atual e cerca de 284 MB sem ele. A tradução dos seus dois idiomas acrescenta de 44 a 258 MB. Use fones de ouvido. Avise os outros que eles ouvem uma voz de computador. Traduções podem estar erradas: não dependa delas onde um erro cause dano.
+
+O MeetVoice não é feito nem endossado pelo Google.

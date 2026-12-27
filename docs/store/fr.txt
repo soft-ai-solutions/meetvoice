@@ -1,0 +1,13 @@
+MeetVoice traduit les deux côtés d'un appel Google Meet, sur votre propre ordinateur.
+
+• Vous les comprenez : chaque phrase s'affiche en sous-titre dans votre langue, avec l'original en dessous. MeetVoice peut aussi vous la lire.
+• Ils vous comprennent : avec « Parler pour moi », les autres entendent vos paroles dans leur langue, avec une voix de synthèse.
+• 29 langues, de chacune vers toutes les autres.
+• Une page de configuration, un bouton, un téléchargement. Ensuite, chaque appel démarre en un clic ou avec Alt+Maj+M.
+• MeetVoice suit l'appel : coupez votre micro dans Meet et vous n'êtes plus traduit ; quittez l'appel et MeetVoice s'arrête.
+
+Privé dès le départ : la parole est reconnue, traduite et prononcée dans votre navigateur. Ni compte, ni cloud, ni enregistrement.
+
+Bon à savoir : les modèles vocaux se téléchargent une seule fois, environ 764 Mo avec une puce graphique récente, environ 284 Mo sans. La traduction de vos deux langues ajoute de 44 à 258 Mo. Utilisez un casque. Dites aux autres qu'ils entendent une voix de synthèse. Une traduction peut être fausse : ne vous y fiez pas là où une erreur ferait du tort.
+
+MeetVoice n'est ni créé ni approuvé par Google.

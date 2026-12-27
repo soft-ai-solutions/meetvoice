@@ -1,0 +1,13 @@
+MeetVoice, Google Meet görüşmesinin iki tarafını da kendi bilgisayarınızda çevirir.
+
+• Siz onları anlarsınız: her cümle, altında aslıyla birlikte kendi dilinizde altyazı olarak görünür. İsterseniz MeetVoice size okur.
+• Onlar sizi anlar: "Benim yerime konuş" açıkken karşı taraf sözlerinizi kendi dilinde, bilgisayar sesiyle duyar.
+• 29 dil, her birinden ötekilerin hepsine.
+• Tek kurulum sayfası, tek düğme, tek indirme. Sonrasında her görüşme tek tıkla ya da Alt+Shift+M ile başlar.
+• Görüşmeyi izler: Meet'te sesinizi kapatınca siz de çevrilmezsiniz; görüşmeden çıkınca MeetVoice durur.
+
+Gizlilik en baştan düşünüldü: konuşma tarayıcınızın içinde tanınır, çevrilir ve seslendirilir. Hesap yok, bulut yok, kayıt yok.
+
+Bilmeniz iyi olur: konuşma modelleri bir kez iner; güncel bir ekran kartıyla yaklaşık 764 MB, yoksa yaklaşık 284 MB. İki dilinizin çevirisi buna 44 ile 258 MB arasında ekler. Kulaklık kullanın. Karşı tarafa bir bilgisayar sesi duyduklarını söyleyin. Çeviri yanlış olabilir; hatanın zarar vereceği yerde çeviriye güvenmeyin.
+
+MeetVoice Google tarafından yapılmamıştır ve onaylanmamıştır.

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeetVoice</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script type="module" src="popup-entry.mjs"></script>
+  </head>
+  <body class="popup">
+    <main>
+      <header class="bar">
+        <h1><img src="icons/icon-48.png" alt="" width="32" height="32" />MeetVoice</h1>
+        <button id="settings" type="button" class="icon-button" data-i18n-aria-label="settings" data-i18n-title="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.6" /><circle cx="8" cy="17" r="2.6" /></svg>
+        </button>
+      </header>
+
+      <p id="problem" class="status" data-tone="error" role="alert"></p>
+      <button id="reload" type="button" class="plain-button" data-i18n="reloadPage" hidden></button>
+
+      <section id="choices" hidden>
+        <div class="pair">
+          <div class="field" data-language="theirLanguage">
+            <button type="button" class="field-button" data-part="button" aria-expanded="false">
+              <span class="field-name" data-i18n="theirLanguage"></span>
+              <span class="field-value" data-part="value"></span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+            </button>
+            <div class="picker" data-part="panel" hidden></div>
+          </div>
+          <button id="swap" type="button" class="swap" data-i18n-aria-label="swap" data-i18n-title="swap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" /></svg>
+          </button>
+          <div class="field" data-language="myLanguage">
+            <button type="button" class="field-button" data-part="button" aria-expanded="false">
+              <span class="field-name" data-i18n="myLanguage"></span>
+              <span class="field-value" data-part="value"></span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+            </button>
+            <div class="picker" data-part="panel" hidden></div>
+          </div>
+        </div>
+        <button type="button" class="switch" role="switch" data-switch="speakOut" aria-checked="false">
+          <span class="words"><strong data-i18n="speakOut"></strong><span data-i18n="speakOutHint"></span></span>
+          <span class="track" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="switch" role="switch" data-switch="readAloud" aria-checked="false">
+          <span class="words"><strong data-i18n="readAloud"></strong><span data-i18n="readAloudHint"></span></span>
+          <span class="track" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <p id="lead" class="lead"></p>
+      <button id="main" type="button" class="main-button" hidden></button>
+      <p id="captions-note" class="note" data-i18n="captionsNote" hidden></p>
+
+      <section id="call" class="call" aria-labelledby="call-title" hidden>
+        <div class="call-head">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="words" role="status"><strong id="call-title"></strong><span id="call-pair"></span></div>
+        </div>
+        <p id="muted" class="notice" data-i18n="mutedNote" hidden></p>
+        <div id="no-microphone" class="notice" hidden>
+          <p data-i18n="noMicrophoneNote"></p>
+          <button id="allow-microphone" type="button" class="text-button" data-i18n="allowMicrophone"></button>
+        </div>
+        <button id="go-to-call" type="button" class="plain-button" data-i18n="goToCall" hidden></button>
+        <p id="lines-empty" class="note" data-i18n="linesEmpty" hidden></p>
+        <p id="listening" class="listening" hidden>
+          <span class="waves" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="listening"></span>
+        </p>
+        <ol id="lines" class="lines" aria-live="polite" aria-relevant="additions text"></ol>
+        <button id="stop" type="button" class="plain-button" data-i18n="stop"></button>
+      </section>
+    </main>
+  </body>
+</html>

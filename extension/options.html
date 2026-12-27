@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeetVoice</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script type="module" src="options-entry.mjs"></script>
+  </head>
+  <body class="setup">
+    <main>
+      <header class="hero">
+        <img src="icons/icon-128.png" alt="" width="64" height="64" />
+        <h1 id="heading" data-i18n="setupHeading"></h1>
+        <p id="intro" data-i18n="setupIntro"></p>
+      </header>
+
+      <div id="setup" class="cards" hidden>
+        <section id="choices" class="card" aria-labelledby="choices-title">
+          <h2 id="choices-title" data-i18n="choicesTitle"></h2>
+          <div class="pair">
+            <div class="field" data-language="theirLanguage">
+              <button type="button" class="field-button" data-part="button" aria-expanded="false">
+                <span class="field-name" data-i18n="theirLanguage"></span>
+                <span class="field-value" data-part="value"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+              </button>
+              <div class="picker" data-part="panel" hidden></div>
+            </div>
+            <button id="swap" type="button" class="swap" data-i18n-aria-label="swap" data-i18n-title="swap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" /></svg>
+            </button>
+            <div class="field" data-language="myLanguage">
+              <button type="button" class="field-button" data-part="button" aria-expanded="false">
+                <span class="field-name" data-i18n="myLanguage"></span>
+                <span class="field-value" data-part="value"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+              </button>
+              <div class="picker" data-part="panel" hidden></div>
+            </div>
+          </div>
+          <button type="button" class="switch" role="switch" data-switch="speakOut" aria-checked="false">
+            <span class="words"><strong data-i18n="speakOut"></strong><span data-i18n="speakOutHint"></span></span>
+            <span class="track" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="switch" role="switch" data-switch="readAloud" aria-checked="false">
+            <span class="words"><strong data-i18n="readAloud"></strong><span data-i18n="readAloudHint"></span></span>
+            <span class="track" aria-hidden="true"></span>
+          </button>
+          <div id="voice" class="voice">
+            <h3 id="voice-title" data-i18n="voiceTitle"></h3>
+            <div class="segments" role="radiogroup" aria-labelledby="voice-title">
+              <button type="button" role="radio" data-voice="female" aria-checked="true" data-i18n="voiceFemale"></button>
+              <button type="button" role="radio" data-voice="male" aria-checked="false" data-i18n="voiceMale"></button>
+            </div>
+            <p class="note" data-i18n="voiceNote"></p>
+            <div id="microphone-field" class="field single" hidden>
+              <button type="button" class="field-button" data-part="button" aria-expanded="false">
+                <span class="field-name" data-i18n="partMicrophone"></span>
+                <span class="field-value" data-part="value"></span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6" /></svg>
+              </button>
+              <div class="picker" data-part="panel" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="parts-title">
+          <h2 id="parts-title" data-i18n="partsTitle"></h2>
+          <ul class="parts">
+          <li id="part-models" class="part" data-state="todo">
+            <span class="part-mark" aria-hidden="true"></span>
+            <div class="part-body">
+              <strong data-i18n="partModels"></strong>
+              <span id="models-text"></span>
+              <div id="models-progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria-label="partModels" hidden><span></span></div>
+            </div>
+          </li>
+          <li id="part-translation" class="part" data-state="todo">
+            <span class="part-mark" aria-hidden="true"></span>
+            <div class="part-body">
+              <strong data-i18n="partTranslation"></strong>
+              <span id="translation-text"></span>
+              <div id="translation-progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-aria-label="partTranslation" hidden><span></span></div>
+            </div>
+          </li>
+          <li id="part-microphone" class="part" data-state="todo">
+            <span class="part-mark" aria-hidden="true"></span>
+            <div class="part-body">
+              <strong data-i18n="partMicrophone"></strong>
+              <span id="microphone-text"></span>
+            </div>
+          </li>
+          </ul>
+          <button id="main" type="button" class="main-button" hidden></button>
+          <p id="keep-open" class="note" role="status" data-i18n="keepOpen" hidden></p>
+        </section>
+
+        <section id="ready" class="card ready" role="status" hidden>
+          <h2 data-i18n="readyTitle"></h2>
+          <p data-i18n="readyLead"></p>
+          <p id="shortcut"></p>
+          <button id="open-meet" type="button" class="main-button" data-i18n="openMeet"></button>
+        </section>
+      </div>
+      <p class="note promise" data-i18n="promise"></p>
+    </main>
+  </body>
+</html>

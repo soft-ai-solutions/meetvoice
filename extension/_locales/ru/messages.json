@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: переводчик для Google Meet"
+  },
+  "extDescription": {
+    "message": "Говорите в Google Meet на своём языке. Субтитры и голос с переводом создаются прямо на вашем компьютере."
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "reloadPage": {
+    "message": "Обновить страницу"
+  },
+  "theirLanguage": {
+    "message": "Собеседники говорят"
+  },
+  "myLanguage": {
+    "message": "Я говорю"
+  },
+  "swap": {
+    "message": "Поменять языки местами"
+  },
+  "searchLanguage": {
+    "message": "Найти язык"
+  },
+  "noLanguage": {
+    "message": "Язык не найден"
+  },
+  "speakOut": {
+    "message": "Говорить за меня"
+  },
+  "speakOutHint": {
+    "message": "Собеседники слышат вас на своём языке."
+  },
+  "readAloud": {
+    "message": "Читать мне вслух"
+  },
+  "readAloudHint": {
+    "message": "Вы слышите собеседников на своём языке."
+  },
+  "start": {
+    "message": "Начать перевод"
+  },
+  "captionsNote": {
+    "message": "Субтитры всегда видны во время звонка."
+  },
+  "unsupported": {
+    "message": "Для MeetVoice нужна актуальная версия Chrome или Brave на компьютере."
+  },
+  "setupLead": {
+    "message": "Одна загрузка, и ваши звонки переводятся на этом компьютере."
+  },
+  "setupButton": {
+    "message": "Настроить"
+  },
+  "packLead": {
+    "message": "Перевода между этими двумя языками пока нет на этом компьютере."
+  },
+  "problemNotMeet": {
+    "message": "MeetVoice работает во время звонков в Google Meet."
+  },
+  "openMeet": {
+    "message": "Открыть Google Meet"
+  },
+  "problemNoCall": {
+    "message": "Сначала подключитесь к звонку, затем снова откройте MeetVoice."
+  },
+  "problemReload": {
+    "message": "Обновите страницу Meet один раз и начните снова."
+  },
+  "problemStart": {
+    "message": "Не удалось начать перевод. Обновите страницу Meet и попробуйте ещё раз."
+  },
+  "problemPack": {
+    "message": "Нет перевода для этих языков. Откройте настройки и скачайте его."
+  },
+  "problemModels": {
+    "message": "Не удалось загрузить речевые модели. Откройте настройки и скачайте их ещё раз."
+  },
+  "problemStopped": {
+    "message": "Перевод остановился. Собеседники снова слышат ваш собственный голос. Откройте MeetVoice и запустите его ещё раз."
+  },
+  "running": {
+    "message": "Перевод включён"
+  },
+  "preparing": {
+    "message": "Подготовка, одну минуту"
+  },
+  "mutedNote": {
+    "message": "В Meet у вас выключен микрофон, поэтому ваши слова не переводятся."
+  },
+  "noMicrophoneNote": {
+    "message": "У MeetVoice нет доступа к микрофону. Собеседники слышат ваш собственный голос."
+  },
+  "allowMicrophone": {
+    "message": "Разрешить микрофон"
+  },
+  "goToCall": {
+    "message": "Перейти к звонку"
+  },
+  "linesEmpty": {
+    "message": "Здесь появляется каждая фраза звонка с переводом."
+  },
+  "listening": {
+    "message": "Слушаю"
+  },
+  "stop": {
+    "message": "Остановить"
+  },
+  "lineTranslating": {
+    "message": "Перевожу…"
+  },
+  "lineFailed": {
+    "message": "Не удалось перевести эту фразу."
+  },
+  "they": {
+    "message": "Собеседники"
+  },
+  "you": {
+    "message": "Вы"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: нет перевода для этих языков."
+  },
+  "captionFailed": {
+    "message": "MeetVoice: не удалось перевести эту фразу."
+  },
+  "captionBehind": {
+    "message": "MeetVoice: разговор идёт быстрее, чем успевает этот компьютер. Часть фраз пропущена."
+  },
+  "setupHeading": {
+    "message": "Настройте MeetVoice"
+  },
+  "settingsHeading": {
+    "message": "Настройки MeetVoice"
+  },
+  "setupIntro": {
+    "message": "Выберите языки и нажмите одну кнопку. После этого любой звонок готов в один клик."
+  },
+  "choicesTitle": {
+    "message": "Ваши звонки"
+  },
+  "voiceTitle": {
+    "message": "Голос, который слышат собеседники"
+  },
+  "voiceFemale": {
+    "message": "Женский"
+  },
+  "voiceMale": {
+    "message": "Мужской"
+  },
+  "voiceNote": {
+    "message": "Это компьютерный голос. Скажите собеседникам, что вы пользуетесь переводчиком."
+  },
+  "partsTitle": {
+    "message": "Что нужно MeetVoice"
+  },
+  "partModels": {
+    "message": "Речевые модели"
+  },
+  "partTranslation": {
+    "message": "Перевод"
+  },
+  "partMicrophone": {
+    "message": "Микрофон"
+  },
+  "partSize": {
+    "message": "Около $VALUE$ МБ, один раз",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "Готово"
+  },
+  "partProgress": {
+    "message": "Загрузка: $VALUE$ %",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "Браузер спросит об этом один раз."
+  },
+  "microphoneBlocked": {
+    "message": "Браузер блокирует микрофон. Нажмите на значок рядом с адресом, разрешите доступ и попробуйте ещё раз."
+  },
+  "microphoneNone": {
+    "message": "Микрофон не найден. Подключите его и попробуйте ещё раз."
+  },
+  "downloadAll": {
+    "message": "Скачать и закончить"
+  },
+  "downloadTranslation": {
+    "message": "Скачать перевод"
+  },
+  "downloadFailed": {
+    "message": "Загрузка прервалась. Проверьте подключение и попробуйте ещё раз."
+  },
+  "noSpace": {
+    "message": "Недостаточно свободного места. MeetVoice нужно около $VALUE$ МБ.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "Не закрывайте эту страницу, пока загрузка не закончится."
+  },
+  "readyTitle": {
+    "message": "Всё готово"
+  },
+  "readyLead": {
+    "message": "Подключитесь к звонку в Google Meet, нажмите на значок MeetVoice и начните."
+  },
+  "shortcutHint": {
+    "message": "Сочетание клавиш: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "Речь распознаётся и переводится на этом компьютере. Без аккаунта, без облака, без записи."
+  }
+}

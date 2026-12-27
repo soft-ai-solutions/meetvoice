@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice：Google Meet 翻译助手"
+  },
+  "extDescription": {
+    "message": "在 Google Meet 中说自己的语言。实时字幕和翻译语音都在您的电脑上生成。"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "reloadPage": {
+    "message": "重新加载页面"
+  },
+  "theirLanguage": {
+    "message": "对方的语言"
+  },
+  "myLanguage": {
+    "message": "我的语言"
+  },
+  "swap": {
+    "message": "交换语言"
+  },
+  "searchLanguage": {
+    "message": "搜索语言"
+  },
+  "noLanguage": {
+    "message": "未找到该语言"
+  },
+  "speakOut": {
+    "message": "替我说话"
+  },
+  "speakOutHint": {
+    "message": "对方会听到用他们的语言说出的内容。"
+  },
+  "readAloud": {
+    "message": "读给我听"
+  },
+  "readAloudHint": {
+    "message": "您会听到用自己的语言说出的内容。"
+  },
+  "start": {
+    "message": "开始翻译"
+  },
+  "captionsNote": {
+    "message": "通话中始终显示字幕。"
+  },
+  "unsupported": {
+    "message": "MeetVoice 需要电脑上的最新版 Chrome 或 Brave。"
+  },
+  "setupLead": {
+    "message": "只需下载一次，之后通话就在这台电脑上翻译。"
+  },
+  "setupButton": {
+    "message": "开始设置"
+  },
+  "packLead": {
+    "message": "这台电脑上还没有这两种语言的翻译数据。"
+  },
+  "problemNotMeet": {
+    "message": "MeetVoice 在 Google Meet 通话中使用。"
+  },
+  "openMeet": {
+    "message": "打开 Google Meet"
+  },
+  "problemNoCall": {
+    "message": "请先加入通话，然后再次打开 MeetVoice。"
+  },
+  "problemReload": {
+    "message": "请重新加载一次 Meet 页面，然后再开始。"
+  },
+  "problemStart": {
+    "message": "无法开始翻译。请重新加载 Meet 页面后重试。"
+  },
+  "problemPack": {
+    "message": "缺少这两种语言的翻译数据。请打开设置下载。"
+  },
+  "problemModels": {
+    "message": "无法加载语音模型。请打开设置重新下载。"
+  },
+  "problemStopped": {
+    "message": "翻译已停止，对方现在听到的又是您自己的声音。请打开 MeetVoice 重新开始。"
+  },
+  "running": {
+    "message": "正在翻译"
+  },
+  "preparing": {
+    "message": "正在准备，请稍候"
+  },
+  "mutedNote": {
+    "message": "您在 Meet 中已静音，因此您的话不会被翻译。"
+  },
+  "noMicrophoneNote": {
+    "message": "MeetVoice 无法使用您的麦克风。对方听到的是您自己的声音。"
+  },
+  "allowMicrophone": {
+    "message": "允许使用麦克风"
+  },
+  "goToCall": {
+    "message": "前往通话"
+  },
+  "linesEmpty": {
+    "message": "通话中的每句话及其译文都会显示在这里。"
+  },
+  "listening": {
+    "message": "正在聆听"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "lineTranslating": {
+    "message": "正在翻译…"
+  },
+  "lineFailed": {
+    "message": "这句话无法翻译。"
+  },
+  "they": {
+    "message": "对方"
+  },
+  "you": {
+    "message": "您"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice：缺少这两种语言的翻译数据。"
+  },
+  "captionFailed": {
+    "message": "MeetVoice：这句话无法翻译。"
+  },
+  "captionBehind": {
+    "message": "MeetVoice：对话速度超过了这台电脑的处理能力，部分句子已跳过。"
+  },
+  "setupHeading": {
+    "message": "设置 MeetVoice"
+  },
+  "settingsHeading": {
+    "message": "MeetVoice 设置"
+  },
+  "setupIntro": {
+    "message": "选择语言，按一个按钮。之后每次通话只需点击一下即可开始。"
+  },
+  "choicesTitle": {
+    "message": "您的通话"
+  },
+  "voiceTitle": {
+    "message": "对方听到的声音"
+  },
+  "voiceFemale": {
+    "message": "女声"
+  },
+  "voiceMale": {
+    "message": "男声"
+  },
+  "voiceNote": {
+    "message": "这是电脑合成的声音。请告诉对方您正在使用翻译工具。"
+  },
+  "partsTitle": {
+    "message": "MeetVoice 需要的内容"
+  },
+  "partModels": {
+    "message": "语音模型"
+  },
+  "partTranslation": {
+    "message": "翻译数据"
+  },
+  "partMicrophone": {
+    "message": "麦克风"
+  },
+  "partSize": {
+    "message": "约 $VALUE$ MB，仅需一次",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "已就绪"
+  },
+  "partProgress": {
+    "message": "正在下载：$VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "浏览器只会询问一次。"
+  },
+  "microphoneBlocked": {
+    "message": "浏览器已阻止麦克风。请点击地址旁边的图标，允许使用后重试。"
+  },
+  "microphoneNone": {
+    "message": "未找到麦克风。请连接麦克风后重试。"
+  },
+  "downloadAll": {
+    "message": "下载并完成"
+  },
+  "downloadTranslation": {
+    "message": "下载翻译数据"
+  },
+  "downloadFailed": {
+    "message": "下载中断。请检查网络连接后重试。"
+  },
+  "noSpace": {
+    "message": "可用空间不足。MeetVoice 大约需要 $VALUE$ MB。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "下载完成前请不要关闭此页面。"
+  },
+  "readyTitle": {
+    "message": "一切就绪"
+  },
+  "readyLead": {
+    "message": "加入 Google Meet 通话，点击 MeetVoice 图标即可开始。"
+  },
+  "shortcutHint": {
+    "message": "快捷键：$VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "语音识别和翻译都在这台电脑上完成。无需账号，不用云端，不录音。"
+  }
+}

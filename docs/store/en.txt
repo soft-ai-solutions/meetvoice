@@ -1,0 +1,13 @@
+MeetVoice translates both sides of a Google Meet call, on your own computer.
+
+• You understand them: every sentence appears as a caption in your language, with the original under it. MeetVoice can also read it to you.
+• They understand you: with "Speak for me" on, the others hear your words in their language, in a computer voice.
+• 29 languages, from any of them into any other.
+• One setup page, one button, one download. After that every call starts with one click or Alt+Shift+M.
+• It follows the call: mute yourself in Meet and you are not translated; leave the call and MeetVoice stops.
+
+Private by design: speech is recognised, translated and spoken inside your browser. No account, no cloud, no recording.
+
+Good to know: the speech models are downloaded once, about 764 MB with a current graphics chip and about 284 MB without. The translation of your two languages adds 44 to 258 MB. Use headphones. Tell the others that they hear a computer voice. Translations can be wrong, so do not rely on them where a mistake does harm.
+
+MeetVoice is not made or endorsed by Google.

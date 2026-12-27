@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: Google Meet 用の翻訳"
+  },
+  "extDescription": {
+    "message": "Google Meet で自分の言語のまま話せます。リアルタイムの字幕と翻訳音声を、お使いのパソコン上で作ります。"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "reloadPage": {
+    "message": "ページを再読み込み"
+  },
+  "theirLanguage": {
+    "message": "相手の言語"
+  },
+  "myLanguage": {
+    "message": "自分の言語"
+  },
+  "swap": {
+    "message": "言語を入れ替える"
+  },
+  "searchLanguage": {
+    "message": "言語を検索"
+  },
+  "noLanguage": {
+    "message": "言語が見つかりません"
+  },
+  "speakOut": {
+    "message": "代わりに話す"
+  },
+  "speakOutHint": {
+    "message": "相手には、相手の言語で聞こえます。"
+  },
+  "readAloud": {
+    "message": "読み上げる"
+  },
+  "readAloudHint": {
+    "message": "相手の話を自分の言語で聞けます。"
+  },
+  "start": {
+    "message": "翻訳を開始"
+  },
+  "captionsNote": {
+    "message": "通話中は字幕が常に表示されます。"
+  },
+  "unsupported": {
+    "message": "MeetVoice を使うには、パソコン版の最新の Chrome または Brave が必要です。"
+  },
+  "setupLead": {
+    "message": "一度ダウンロードすれば、通話はこのパソコン上で翻訳されます。"
+  },
+  "setupButton": {
+    "message": "セットアップ"
+  },
+  "packLead": {
+    "message": "この 2 つの言語の翻訳データがまだこのパソコンにありません。"
+  },
+  "problemNotMeet": {
+    "message": "MeetVoice は Google Meet の通話で使えます。"
+  },
+  "openMeet": {
+    "message": "Google Meet を開く"
+  },
+  "problemNoCall": {
+    "message": "先に通話に参加してから、もう一度 MeetVoice を開いてください。"
+  },
+  "problemReload": {
+    "message": "Meet のページを一度再読み込みしてから、もう一度開始してください。"
+  },
+  "problemStart": {
+    "message": "翻訳を開始できませんでした。Meet のページを再読み込みして、もう一度お試しください。"
+  },
+  "problemPack": {
+    "message": "この言語の翻訳データがありません。設定を開いてダウンロードしてください。"
+  },
+  "problemModels": {
+    "message": "音声モデルを読み込めませんでした。設定を開いて、もう一度ダウンロードしてください。"
+  },
+  "problemStopped": {
+    "message": "翻訳が停止しました。相手には再びあなた自身の声が聞こえています。MeetVoice を開いて、もう一度開始してください。"
+  },
+  "running": {
+    "message": "翻訳中"
+  },
+  "preparing": {
+    "message": "準備中です。少しお待ちください"
+  },
+  "mutedNote": {
+    "message": "Meet でマイクがミュートされているため、あなたの話は翻訳されません。"
+  },
+  "noMicrophoneNote": {
+    "message": "MeetVoice はマイクを使えません。相手にはあなた自身の声が聞こえています。"
+  },
+  "allowMicrophone": {
+    "message": "マイクを許可"
+  },
+  "goToCall": {
+    "message": "通話に移動"
+  },
+  "linesEmpty": {
+    "message": "通話の会話が、翻訳と一緒にここに表示されます。"
+  },
+  "listening": {
+    "message": "聞いています"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "lineTranslating": {
+    "message": "翻訳しています…"
+  },
+  "lineFailed": {
+    "message": "この文は翻訳できませんでした。"
+  },
+  "they": {
+    "message": "相手"
+  },
+  "you": {
+    "message": "あなた"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: この言語の翻訳データがありません。"
+  },
+  "captionFailed": {
+    "message": "MeetVoice: この文は翻訳できませんでした。"
+  },
+  "captionBehind": {
+    "message": "MeetVoice: 会話の速さにこのパソコンが追いつかず、一部の文を飛ばしました。"
+  },
+  "setupHeading": {
+    "message": "MeetVoice のセットアップ"
+  },
+  "settingsHeading": {
+    "message": "MeetVoice の設定"
+  },
+  "setupIntro": {
+    "message": "言語を選んで、ボタンを 1 つ押すだけ。その後は、どの通話でもワンクリックで始められます。"
+  },
+  "choicesTitle": {
+    "message": "通話の設定"
+  },
+  "voiceTitle": {
+    "message": "相手に聞こえる声"
+  },
+  "voiceFemale": {
+    "message": "女性"
+  },
+  "voiceMale": {
+    "message": "男性"
+  },
+  "voiceNote": {
+    "message": "これはコンピューターの音声です。翻訳を使っていることを相手に伝えてください。"
+  },
+  "partsTitle": {
+    "message": "MeetVoice に必要なもの"
+  },
+  "partModels": {
+    "message": "音声モデル"
+  },
+  "partTranslation": {
+    "message": "翻訳データ"
+  },
+  "partMicrophone": {
+    "message": "マイク"
+  },
+  "partSize": {
+    "message": "約 $VALUE$ MB、最初の一度だけ",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "準備完了"
+  },
+  "partProgress": {
+    "message": "ダウンロード中: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "ブラウザが一度だけ確認します。"
+  },
+  "microphoneBlocked": {
+    "message": "ブラウザがマイクをブロックしています。アドレスの横のアイコンをクリックして許可し、もう一度お試しください。"
+  },
+  "microphoneNone": {
+    "message": "マイクが見つかりません。マイクを接続して、もう一度お試しください。"
+  },
+  "downloadAll": {
+    "message": "ダウンロードして完了"
+  },
+  "downloadTranslation": {
+    "message": "翻訳データをダウンロード"
+  },
+  "downloadFailed": {
+    "message": "ダウンロードが中断されました。接続を確認して、もう一度お試しください。"
+  },
+  "noSpace": {
+    "message": "空き容量が足りません。MeetVoice には約 $VALUE$ MB が必要です。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "ダウンロードが終わるまで、このページを開いたままにしてください。"
+  },
+  "readyTitle": {
+    "message": "準備ができました"
+  },
+  "readyLead": {
+    "message": "Google Meet の通話に参加し、MeetVoice のアイコンをクリックして開始してください。"
+  },
+  "shortcutHint": {
+    "message": "ショートカット: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "音声の認識と翻訳はこのパソコン上で行われます。アカウントもクラウドも録音もありません。"
+  }
+}

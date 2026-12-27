@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: مترجم لـ Google Meet"
+  },
+  "extDescription": {
+    "message": "تحدّث بلغتك في Google Meet. ترجمة نصية مباشرة وصوت مترجَم، تُصنع كلها على حاسوبك."
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "reloadPage": {
+    "message": "إعادة تحميل الصفحة"
+  },
+  "theirLanguage": {
+    "message": "لغة الطرف الآخر"
+  },
+  "myLanguage": {
+    "message": "لغتي"
+  },
+  "swap": {
+    "message": "تبديل اللغتين"
+  },
+  "searchLanguage": {
+    "message": "ابحث عن لغة"
+  },
+  "noLanguage": {
+    "message": "لم يُعثر على لغة"
+  },
+  "speakOut": {
+    "message": "تحدّث نيابةً عني"
+  },
+  "speakOutHint": {
+    "message": "يسمعك الآخرون بلغتهم."
+  },
+  "readAloud": {
+    "message": "اقرأ لي الترجمة"
+  },
+  "readAloudHint": {
+    "message": "تسمع الآخرين بلغتك."
+  },
+  "start": {
+    "message": "ابدأ الترجمة"
+  },
+  "captionsNote": {
+    "message": "تظهر الترجمة النصية دائمًا أثناء المكالمة."
+  },
+  "unsupported": {
+    "message": "يحتاج MeetVoice إلى إصدار حديث من Chrome أو Brave على حاسوب."
+  },
+  "setupLead": {
+    "message": "تنزيل واحد فقط، ثم تُترجَم مكالماتك على هذا الحاسوب."
+  },
+  "setupButton": {
+    "message": "إعداد"
+  },
+  "packLead": {
+    "message": "الترجمة بين هاتين اللغتين ليست على هذا الحاسوب بعد."
+  },
+  "problemNotMeet": {
+    "message": "يعمل MeetVoice في مكالمات Google Meet."
+  },
+  "openMeet": {
+    "message": "فتح Google Meet"
+  },
+  "problemNoCall": {
+    "message": "انضم إلى المكالمة أولًا، ثم افتح MeetVoice من جديد."
+  },
+  "problemReload": {
+    "message": "أعد تحميل صفحة Meet مرة واحدة، ثم ابدأ من جديد."
+  },
+  "problemStart": {
+    "message": "تعذّر بدء الترجمة. أعد تحميل صفحة Meet وحاول مرة أخرى."
+  },
+  "problemPack": {
+    "message": "ترجمة هاتين اللغتين غير موجودة. افتح الإعدادات ونزّلها."
+  },
+  "problemModels": {
+    "message": "تعذّر تحميل نماذج الكلام. افتح الإعدادات ونزّلها من جديد."
+  },
+  "problemStopped": {
+    "message": "توقفت الترجمة. يسمع الآخرون صوتك أنت من جديد. افتح MeetVoice وابدأ مرة أخرى."
+  },
+  "running": {
+    "message": "الترجمة تعمل"
+  },
+  "preparing": {
+    "message": "جارٍ التحضير، لحظة من فضلك"
+  },
+  "mutedNote": {
+    "message": "ميكروفونك مغلق في Meet، لذلك لا يُترجَم كلامك."
+  },
+  "noMicrophoneNote": {
+    "message": "لا يمكن لـ MeetVoice استخدام ميكروفونك. يسمع الآخرون صوتك أنت."
+  },
+  "allowMicrophone": {
+    "message": "السماح بالميكروفون"
+  },
+  "goToCall": {
+    "message": "الانتقال إلى المكالمة"
+  },
+  "linesEmpty": {
+    "message": "تظهر هنا كل جملة من المكالمة مع ترجمتها."
+  },
+  "listening": {
+    "message": "جارٍ الاستماع"
+  },
+  "stop": {
+    "message": "إيقاف"
+  },
+  "lineTranslating": {
+    "message": "جارٍ الترجمة…"
+  },
+  "lineFailed": {
+    "message": "تعذّرت ترجمة هذه الجملة."
+  },
+  "they": {
+    "message": "الطرف الآخر"
+  },
+  "you": {
+    "message": "أنت"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: ترجمة هاتين اللغتين غير موجودة."
+  },
+  "captionFailed": {
+    "message": "MeetVoice: تعذّرت ترجمة هذه الجملة."
+  },
+  "captionBehind": {
+    "message": "MeetVoice: الحديث أسرع من هذا الكمبيوتر. تم تخطي بعض الجمل."
+  },
+  "setupHeading": {
+    "message": "إعداد MeetVoice"
+  },
+  "settingsHeading": {
+    "message": "إعدادات MeetVoice"
+  },
+  "setupIntro": {
+    "message": "اختر لغتيك واضغط زرًا واحدًا. بعد ذلك تصبح كل مكالمة جاهزة بنقرة واحدة."
+  },
+  "choicesTitle": {
+    "message": "مكالماتك"
+  },
+  "voiceTitle": {
+    "message": "الصوت الذي يسمعه الآخرون"
+  },
+  "voiceFemale": {
+    "message": "امرأة"
+  },
+  "voiceMale": {
+    "message": "رجل"
+  },
+  "voiceNote": {
+    "message": "هذا صوت حاسوب. أخبر الآخرين أنك تستخدم مترجمًا."
+  },
+  "partsTitle": {
+    "message": "ما يحتاجه MeetVoice"
+  },
+  "partModels": {
+    "message": "نماذج الكلام"
+  },
+  "partTranslation": {
+    "message": "الترجمة"
+  },
+  "partMicrophone": {
+    "message": "الميكروفون"
+  },
+  "partSize": {
+    "message": "حوالي $VALUE$ ميغابايت، مرة واحدة فقط",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "جاهز"
+  },
+  "partProgress": {
+    "message": "جارٍ التنزيل: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "يسألك المتصفح مرة واحدة."
+  },
+  "microphoneBlocked": {
+    "message": "المتصفح يحظر الميكروفون. انقر الرمز بجانب العنوان، واسمح به، ثم حاول مرة أخرى."
+  },
+  "microphoneNone": {
+    "message": "لم يُعثر على ميكروفون. وصّل واحدًا وحاول مرة أخرى."
+  },
+  "downloadAll": {
+    "message": "تنزيل وإنهاء"
+  },
+  "downloadTranslation": {
+    "message": "تنزيل الترجمة"
+  },
+  "downloadFailed": {
+    "message": "توقف التنزيل. تحقق من اتصالك وحاول مرة أخرى."
+  },
+  "noSpace": {
+    "message": "لا توجد مساحة فارغة كافية. يحتاج MeetVoice إلى حوالي $VALUE$ ميغابايت.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "أبقِ هذه الصفحة مفتوحة حتى ينتهي التنزيل."
+  },
+  "readyTitle": {
+    "message": "كل شيء جاهز"
+  },
+  "readyLead": {
+    "message": "انضم إلى مكالمة في Google Meet، وانقر رمز MeetVoice، ثم ابدأ."
+  },
+  "shortcutHint": {
+    "message": "الاختصار: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "يجري التعرّف على الكلام وترجمته على هذا الحاسوب. بلا حساب، بلا سحابة، بلا تسجيل."
+  }
+}

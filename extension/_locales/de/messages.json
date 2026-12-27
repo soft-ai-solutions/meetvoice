@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: Übersetzer für Google Meet"
+  },
+  "extDescription": {
+    "message": "Sprechen Sie in Google Meet Ihre Sprache. Untertitel und übersetzte Stimme entstehen auf Ihrem Computer."
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "reloadPage": {
+    "message": "Seite neu laden"
+  },
+  "theirLanguage": {
+    "message": "Die anderen sprechen"
+  },
+  "myLanguage": {
+    "message": "Ich spreche"
+  },
+  "swap": {
+    "message": "Sprachen tauschen"
+  },
+  "searchLanguage": {
+    "message": "Sprache suchen"
+  },
+  "noLanguage": {
+    "message": "Keine Sprache gefunden"
+  },
+  "speakOut": {
+    "message": "Für mich sprechen"
+  },
+  "speakOutHint": {
+    "message": "Die anderen hören Sie in ihrer Sprache."
+  },
+  "readAloud": {
+    "message": "Mir vorlesen"
+  },
+  "readAloudHint": {
+    "message": "Sie hören die anderen in Ihrer Sprache."
+  },
+  "start": {
+    "message": "Übersetzung starten"
+  },
+  "captionsNote": {
+    "message": "Untertitel sind im Anruf immer zu sehen."
+  },
+  "unsupported": {
+    "message": "MeetVoice braucht eine aktuelle Version von Chrome oder Brave auf einem Computer."
+  },
+  "setupLead": {
+    "message": "Einmal herunterladen, danach werden Ihre Anrufe auf diesem Computer übersetzt."
+  },
+  "setupButton": {
+    "message": "Einrichten"
+  },
+  "packLead": {
+    "message": "Die Übersetzung für diese beiden Sprachen ist noch nicht auf diesem Computer."
+  },
+  "problemNotMeet": {
+    "message": "MeetVoice funktioniert in Anrufen mit Google Meet."
+  },
+  "openMeet": {
+    "message": "Google Meet öffnen"
+  },
+  "problemNoCall": {
+    "message": "Treten Sie zuerst dem Anruf bei und öffnen Sie dann MeetVoice erneut."
+  },
+  "problemReload": {
+    "message": "Laden Sie die Meet-Seite einmal neu und starten Sie dann noch einmal."
+  },
+  "problemStart": {
+    "message": "Die Übersetzung konnte nicht starten. Laden Sie die Meet-Seite neu und versuchen Sie es noch einmal."
+  },
+  "problemPack": {
+    "message": "Die Übersetzung für diese Sprachen fehlt. Laden Sie sie in den Einstellungen herunter."
+  },
+  "problemModels": {
+    "message": "Die Sprachmodelle konnten nicht geladen werden. Laden Sie sie in den Einstellungen noch einmal herunter."
+  },
+  "problemStopped": {
+    "message": "Die Übersetzung wurde beendet. Die anderen hören wieder Ihre eigene Stimme. Öffnen Sie MeetVoice und starten Sie noch einmal."
+  },
+  "running": {
+    "message": "Übersetzung läuft"
+  },
+  "preparing": {
+    "message": "Wird vorbereitet, einen Moment"
+  },
+  "mutedNote": {
+    "message": "Sie sind in Meet stummgeschaltet. Ihre Worte werden nicht übersetzt."
+  },
+  "noMicrophoneNote": {
+    "message": "MeetVoice darf Ihr Mikrofon nicht nutzen. Die anderen hören Ihre eigene Stimme."
+  },
+  "allowMicrophone": {
+    "message": "Mikrofon erlauben"
+  },
+  "goToCall": {
+    "message": "Zum Anruf"
+  },
+  "linesEmpty": {
+    "message": "Hier erscheint jeder Satz des Anrufs mit seiner Übersetzung."
+  },
+  "listening": {
+    "message": "Hört zu"
+  },
+  "stop": {
+    "message": "Beenden"
+  },
+  "lineTranslating": {
+    "message": "Wird übersetzt …"
+  },
+  "lineFailed": {
+    "message": "Dieser Satz konnte nicht übersetzt werden."
+  },
+  "they": {
+    "message": "Die anderen"
+  },
+  "you": {
+    "message": "Sie"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: Die Übersetzung für diese Sprachen fehlt."
+  },
+  "captionFailed": {
+    "message": "MeetVoice: Dieser Satz konnte nicht übersetzt werden."
+  },
+  "captionBehind": {
+    "message": "MeetVoice: Das Gespräch ist schneller als dieser Computer. Einige Sätze wurden übersprungen."
+  },
+  "setupHeading": {
+    "message": "MeetVoice einrichten"
+  },
+  "settingsHeading": {
+    "message": "MeetVoice-Einstellungen"
+  },
+  "setupIntro": {
+    "message": "Wählen Sie Ihre Sprachen und drücken Sie einen Knopf. Danach ist jeder Anruf mit einem Klick bereit."
+  },
+  "choicesTitle": {
+    "message": "Ihre Anrufe"
+  },
+  "voiceTitle": {
+    "message": "Die Stimme, die die anderen hören"
+  },
+  "voiceFemale": {
+    "message": "Frau"
+  },
+  "voiceMale": {
+    "message": "Mann"
+  },
+  "voiceNote": {
+    "message": "Es ist eine Computerstimme. Sagen Sie den anderen, dass Sie einen Übersetzer verwenden."
+  },
+  "partsTitle": {
+    "message": "Was MeetVoice braucht"
+  },
+  "partModels": {
+    "message": "Sprachmodelle"
+  },
+  "partTranslation": {
+    "message": "Übersetzung"
+  },
+  "partMicrophone": {
+    "message": "Mikrofon"
+  },
+  "partSize": {
+    "message": "Etwa $VALUE$ MB, nur einmal",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "Bereit"
+  },
+  "partProgress": {
+    "message": "Wird heruntergeladen: $VALUE$ %",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "Ihr Browser fragt einmal danach."
+  },
+  "microphoneBlocked": {
+    "message": "Der Browser blockiert das Mikrofon. Klicken Sie auf das Symbol neben der Adresse, erlauben Sie es und versuchen Sie es noch einmal."
+  },
+  "microphoneNone": {
+    "message": "Kein Mikrofon gefunden. Schließen Sie eines an und versuchen Sie es noch einmal."
+  },
+  "downloadAll": {
+    "message": "Herunterladen und fertig"
+  },
+  "downloadTranslation": {
+    "message": "Übersetzung herunterladen"
+  },
+  "downloadFailed": {
+    "message": "Der Download wurde unterbrochen. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal."
+  },
+  "noSpace": {
+    "message": "Es ist nicht genug Speicher frei. MeetVoice braucht etwa $VALUE$ MB.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "Lassen Sie diese Seite offen, bis der Download fertig ist."
+  },
+  "readyTitle": {
+    "message": "Alles ist bereit"
+  },
+  "readyLead": {
+    "message": "Treten Sie einem Anruf in Google Meet bei, klicken Sie auf das MeetVoice-Symbol und starten Sie."
+  },
+  "shortcutHint": {
+    "message": "Tastenkürzel: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "Sprache wird auf diesem Computer erkannt und übersetzt. Kein Konto, keine Cloud, keine Aufnahme."
+  }
+}

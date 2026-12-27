@@ -1,0 +1,232 @@
+{
+  "extName": {
+    "message": "MeetVoice: tradutor para o Google Meet"
+  },
+  "extDescription": {
+    "message": "Fale o seu idioma no Google Meet. Legendas ao vivo e voz traduzida, criadas no seu computador."
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "reloadPage": {
+    "message": "Recarregar a página"
+  },
+  "theirLanguage": {
+    "message": "Eles falam"
+  },
+  "myLanguage": {
+    "message": "Eu falo"
+  },
+  "swap": {
+    "message": "Trocar os idiomas"
+  },
+  "searchLanguage": {
+    "message": "Buscar idioma"
+  },
+  "noLanguage": {
+    "message": "Nenhum idioma encontrado"
+  },
+  "speakOut": {
+    "message": "Falar por mim"
+  },
+  "speakOutHint": {
+    "message": "Os outros ouvem você no idioma deles."
+  },
+  "readAloud": {
+    "message": "Ler para mim"
+  },
+  "readAloudHint": {
+    "message": "Você ouve os outros no seu idioma."
+  },
+  "start": {
+    "message": "Começar a traduzir"
+  },
+  "captionsNote": {
+    "message": "As legendas sempre aparecem na chamada."
+  },
+  "unsupported": {
+    "message": "O MeetVoice precisa de uma versão atual do Chrome ou do Brave em um computador."
+  },
+  "setupLead": {
+    "message": "Um único download e suas chamadas são traduzidas neste computador."
+  },
+  "setupButton": {
+    "message": "Configurar"
+  },
+  "packLead": {
+    "message": "A tradução entre esses dois idiomas ainda não está neste computador."
+  },
+  "problemNotMeet": {
+    "message": "O MeetVoice funciona em chamadas do Google Meet."
+  },
+  "openMeet": {
+    "message": "Abrir o Google Meet"
+  },
+  "problemNoCall": {
+    "message": "Entre primeiro na chamada e depois abra o MeetVoice de novo."
+  },
+  "problemReload": {
+    "message": "Recarregue a página do Meet uma vez e comece de novo."
+  },
+  "problemStart": {
+    "message": "Não foi possível iniciar a tradução. Recarregue a página do Meet e tente de novo."
+  },
+  "problemPack": {
+    "message": "Falta a tradução para esses idiomas. Abra as configurações e baixe-a."
+  },
+  "problemModels": {
+    "message": "Não foi possível carregar os modelos de voz. Abra as configurações e baixe-os de novo."
+  },
+  "problemStopped": {
+    "message": "A tradução parou. Os outros ouvem de novo a sua própria voz. Abra o MeetVoice e inicie outra vez."
+  },
+  "running": {
+    "message": "Traduzindo"
+  },
+  "preparing": {
+    "message": "Preparando, um momento"
+  },
+  "mutedNote": {
+    "message": "Seu microfone está desativado no Meet, por isso suas palavras não são traduzidas."
+  },
+  "noMicrophoneNote": {
+    "message": "O MeetVoice não pode usar seu microfone. Os outros ouvem a sua própria voz."
+  },
+  "allowMicrophone": {
+    "message": "Permitir o microfone"
+  },
+  "goToCall": {
+    "message": "Ir para a chamada"
+  },
+  "linesEmpty": {
+    "message": "Cada frase da chamada aparece aqui com a tradução."
+  },
+  "listening": {
+    "message": "Ouvindo"
+  },
+  "stop": {
+    "message": "Parar"
+  },
+  "lineTranslating": {
+    "message": "Traduzindo…"
+  },
+  "lineFailed": {
+    "message": "Não foi possível traduzir esta frase."
+  },
+  "they": {
+    "message": "Eles"
+  },
+  "you": {
+    "message": "Você"
+  },
+  "captionPackMissing": {
+    "message": "MeetVoice: falta a tradução para esses idiomas."
+  },
+  "captionFailed": {
+    "message": "MeetVoice: não foi possível traduzir esta frase."
+  },
+  "captionBehind": {
+    "message": "MeetVoice: a conversa está mais rápida do que este computador. Algumas frases foram puladas."
+  },
+  "setupHeading": {
+    "message": "Configure o MeetVoice"
+  },
+  "settingsHeading": {
+    "message": "Configurações do MeetVoice"
+  },
+  "setupIntro": {
+    "message": "Escolha seus idiomas e aperte um único botão. Depois disso, cada chamada fica pronta com um clique."
+  },
+  "choicesTitle": {
+    "message": "Suas chamadas"
+  },
+  "voiceTitle": {
+    "message": "A voz que os outros ouvem"
+  },
+  "voiceFemale": {
+    "message": "Mulher"
+  },
+  "voiceMale": {
+    "message": "Homem"
+  },
+  "voiceNote": {
+    "message": "É uma voz de computador. Avise os outros que você usa um tradutor."
+  },
+  "partsTitle": {
+    "message": "Do que o MeetVoice precisa"
+  },
+  "partModels": {
+    "message": "Modelos de voz"
+  },
+  "partTranslation": {
+    "message": "Tradução"
+  },
+  "partMicrophone": {
+    "message": "Microfone"
+  },
+  "partSize": {
+    "message": "Cerca de $VALUE$ MB, uma única vez",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "partReady": {
+    "message": "Pronto"
+  },
+  "partProgress": {
+    "message": "Baixando: $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "microphoneAsk": {
+    "message": "Seu navegador pergunta uma única vez."
+  },
+  "microphoneBlocked": {
+    "message": "O navegador está bloqueando o microfone. Clique no ícone ao lado do endereço, permita e tente de novo."
+  },
+  "microphoneNone": {
+    "message": "Nenhum microfone encontrado. Conecte um e tente de novo."
+  },
+  "downloadAll": {
+    "message": "Baixar e concluir"
+  },
+  "downloadTranslation": {
+    "message": "Baixar a tradução"
+  },
+  "downloadFailed": {
+    "message": "O download parou. Verifique sua conexão e tente de novo."
+  },
+  "noSpace": {
+    "message": "Não há espaço livre suficiente. O MeetVoice precisa de cerca de $VALUE$ MB.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "keepOpen": {
+    "message": "Deixe esta página aberta até o download terminar."
+  },
+  "readyTitle": {
+    "message": "Tudo pronto"
+  },
+  "readyLead": {
+    "message": "Entre em uma chamada do Google Meet, clique no ícone do MeetVoice e comece."
+  },
+  "shortcutHint": {
+    "message": "Atalho: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "promise": {
+    "message": "A fala é reconhecida e traduzida neste computador. Sem conta, sem nuvem, sem gravação."
+  }
+}
