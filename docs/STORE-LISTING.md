@@ -33,6 +33,6 @@ Translate the speech of a Google Meet call for the user, and the user's speech f
 
 ## Data usage (Chrome Web Store privacy tab)
 
-- Everything is handled on the device; nothing is sent to the developer or to third parties.
+- Data types: tick **Personal communications** only (the speech of the call, handled on the device, never sent to the developer or to third parties). The official [user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) (item 3) asks for this even when data never leaves the device.
 - Certify all three statements (not sold, not used for unrelated purposes, not used for creditworthiness).
 - Privacy policy URL: `https://github.com/soft-ai-solutions/meetvoice/blob/main/PRIVACY.md`

@@ -45,15 +45,21 @@ describe("zip", () => {
 });
 
 describe("icons", () => {
+  // The picture inside the file: two computers pack the same points into different bytes.
+  const pointsOf = (png) => {
+    const idat = png.indexOf("IDAT") + 4;
+    return zlib.inflateSync(png.subarray(idat, idat + png.readUInt32BE(idat - 8)));
+  };
+
   test("every declared size is a valid RGBA PNG with transparent corners", () => {
     for (const size of ICON_SIZES) {
       const png = drawIcon(size);
       assert.equal(png.readUInt32BE(16), size);
       assert.equal(png.readUInt32BE(20), size);
-      assert.deepEqual(fs.readFileSync(path.join(root, `extension/icons/icon-${size}.png`)), png, "committed icon is current");
-      const idat = png.indexOf("IDAT") + 4;
-      const length = png.readUInt32BE(idat - 8);
-      const rows = zlib.inflateSync(png.subarray(idat, idat + length));
+      const rows = pointsOf(png);
+      const committed = fs.readFileSync(path.join(root, `extension/icons/icon-${size}.png`));
+      assert.deepEqual(committed.subarray(0, 33), png.subarray(0, 33), "same size and kind");
+      assert.ok(pointsOf(committed).equals(rows), `committed icon ${size} is current`);
       assert.equal(rows[1 + 3], 0, "top-left pixel is transparent");
       const centre = (Math.floor(size / 2) * (size * 4 + 1)) + 1 + Math.floor(size / 2) * 4;
       assert.equal(rows[centre + 3], 255, "centre pixel is opaque");
