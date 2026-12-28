@@ -328,7 +328,7 @@ export function meetWindow({ hasBeenActive = true } = {}) {
     clearInterval: (id) => clock.timers.delete(id),
   };
   vm.createContext(sandbox);
-  vm.runInContext(read("extension/page-hook-entry.mjs"), sandbox, { filename: "page-hook-entry.mjs" });
+  vm.runInContext(read("extension/page-hook-entry.js"), sandbox, { filename: "page-hook-entry.js" });
 
   const reports = [];
   const port = { postMessage: (message) => reports.push({ ...message }) };

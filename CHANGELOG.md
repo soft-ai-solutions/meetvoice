@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-28
+
+- The script for the Meet page has a file name that Microsoft Edge Add-ons accepts. Nothing changes in use.
+
 ## [1.0.0] - 2026-12-27
 
 First public version.

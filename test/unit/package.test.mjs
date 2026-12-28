@@ -88,7 +88,7 @@ describe("package checks", () => {
 
   test("the real build passes, is minified, and stays well under budget", () => {
     assert.deepEqual(validateExtension(dir, { version }), []);
-    for (const file of ["offscreen-entry.mjs", "page-hook-entry.mjs", "service-worker.js"]) {
+    for (const file of ["offscreen-entry.mjs", "page-hook-entry.js", "service-worker.js"]) {
       const code = fs.readFileSync(path.join(dir, file), "utf8");
       assert.equal(code.includes("\n//"), false, `${file} keeps comments`);
     }

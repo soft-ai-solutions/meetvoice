@@ -20,7 +20,7 @@ function call({ hasBeenActive, isWatched = false } = {}) {
 }
 
 test("the page scripts open no connection, write text only, and leave nothing on the page's window", () => {
-  for (const file of ["extension/page-hook-entry.mjs", "extension/bridge.js"]) {
+  for (const file of ["extension/page-hook-entry.js", "extension/bridge.js"]) {
     for (const word of ["fetch", "WebSocket", "XMLHttpRequest", "innerHTML", "eval("]) assert.equal(read(file).includes(word), false, `${file}: ${word}`);
   }
   const { window } = call();

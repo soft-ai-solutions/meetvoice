@@ -34,7 +34,9 @@ test("the manifest asks for tab capture, an offscreen document, storage and Meet
   // WebAssembly for the models, nothing else: no eval, no remote scripts.
   assert.equal(manifest.content_security_policy.extension_pages, "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'");
   const [hook, bridge] = manifest.content_scripts;
-  assert.deepEqual([hook.js, hook.world, hook.run_at], [["page-hook-entry.mjs"], "MAIN", "document_start"]);
+  assert.deepEqual([hook.js, hook.world, hook.run_at], [["page-hook-entry.js"], "MAIN", "document_start"]);
+  // The Edge store refuses a content script whose name does not end in .js.
+  for (const { js } of manifest.content_scripts) for (const file of js) assert.match(file, /\.js$/);
   assert.deepEqual([bridge.js, bridge.world, bridge.run_at], [["bridge.js"], "ISOLATED", "document_start"]);
   for (const { matches } of [hook, bridge]) assert.deepEqual(matches, ["https://meet.google.com/*"]);
   assert.equal(manifest.background.service_worker, "service-worker.js");

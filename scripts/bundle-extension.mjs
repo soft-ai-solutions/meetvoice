@@ -13,7 +13,7 @@ const TARGET = "chrome138";
 // Module entries pull in src/.
 const ENTRIES = ["offscreen-entry.mjs", "popup-entry.mjs", "options-entry.mjs", "service-worker.js"];
 // Classic content scripts and the worklet stay standalone; they are only minified.
-const STANDALONE = ["page-hook-entry.mjs", "bridge.js", "capture-worklet-entry.mjs"];
+const STANDALONE = ["page-hook-entry.js", "bridge.js", "capture-worklet-entry.mjs"];
 
 function outputDir(argv) {
   let out = "dist";
