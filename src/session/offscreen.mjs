@@ -34,6 +34,9 @@ export function createOffscreen({
   let isReady = false;
   let isMuted = false;
   let round = 0;
+  let changing = Promise.resolve();
+  // The session before the last change: its sentence may still be on the way.
+  let earlier = null;
   // When the translated speech that is on its way into the call will have been heard.
   let lineEndsAt = 0;
   let skipNotedAt = -Infinity;
@@ -49,11 +52,12 @@ export function createOffscreen({
   }
 
   // Words in the user's language come from the service worker, which can read them.
-  function report(error, channel) {
+  function report(error, channel, isTranslated = false) {
     console.warn("MeetVoice:", error);
     failures[channel] += 1;
     if (failures[channel] >= MAX_FAILURES) fail("problemStopped");
-    else toMeet({ type: "caption", key: error && error.code === "packMissing" ? "captionPackMissing" : "captionFailed" });
+    // Only the voice is missing: the caption with their words stays.
+    else if (!(isTranslated && channel === "tab")) toMeet({ type: "caption", key: error && error.code === "packMissing" ? "captionPackMissing" : "captionFailed" });
   }
 
   async function translatorFor(sourceLanguage, targetLanguage) {
@@ -72,11 +76,11 @@ export function createOffscreen({
 
   function newSession() {
     const sideOf = (language) => (language === settings.myLanguage ? "tab" : "mic");
-    const guarded = (work, sideFor, fallback) => async (input) => {
+    const guarded = (work, sideFor, fallback, isTranslated) => async (input) => {
       try {
         return await work(input);
       } catch (error) {
-        report(error, sideFor(input));
+        report(error, sideFor(input), isTranslated);
         return fallback;
       }
     };
@@ -87,7 +91,7 @@ export function createOffscreen({
         ({ target }) => sideOf(target),
         "",
       ),
-      speech: guarded(async (words) => (await voice).speech(words), ({ language }) => sideOf(language), { code: "failed" }),
+      speech: guarded(async (words) => (await voice).speech(words), ({ language }) => sideOf(language), { code: "failed" }, true),
       headphone: { playIncomingPcm: (pcm) => player.play(pcm), lag: () => player.lag },
       page: {
         setCaption: (caption) => toMeet({ type: "caption", ...caption }),
@@ -116,7 +120,10 @@ export function createOffscreen({
         WorkletNode,
         // What was said before the models are loaded, or while muted in Meet, is not for the others.
         onBlock: (pcm) => isReady && !isMuted && pumps.mic.push(pcm),
-        onEnded: () => void listenAgain(),
+        onEnded: () => {
+          const lost = microphone;
+          void inTurn(() => microphone === lost && listenAgain());
+        },
       });
       return null;
     } catch (error) {
@@ -194,6 +201,12 @@ export function createOffscreen({
     settings = normalizeSettings(input);
     pumps.tab.reset();
     pumps.mic.reset();
+    if (earlier) earlier.setMuted(true);
+    earlier = session;
+    // The others do not hear the old language after the change, nor a voice that was switched off.
+    const isSamePair = settings.myLanguage === before.myLanguage && settings.theirLanguage === before.theirLanguage;
+    if (!isSamePair || !settings.speakOut) earlier.setMuted(true);
+    lineEndsAt = 0;
     newSession();
     if (microphone && (!settings.speakOut || settings.microphone !== before.microphone)) {
       microphone.close();
@@ -209,14 +222,21 @@ export function createOffscreen({
     if (!session) return;
     session.setMuted(muted);
     if (!muted) return;
+    if (earlier) earlier.setMuted(true);
     // Half a sentence from before the pause must not come out after it.
     pumps.mic.reset();
     lineEndsAt = 0;
   }
 
+  // One change at a time: two at once would open two microphones.
+  function inTurn(work) {
+    changing = changing.catch(() => {}).then(work);
+    return changing;
+  }
+
   async function handle(message) {
     if (message.type === "attach-stream") return attach(message);
-    if (message.type === "settings" && session) return change(message.settings);
+    if (message.type === "settings" && session) return inTurn(() => change(message.settings));
     if (message.type === "mute") {
       mute(message.muted === true);
       return { ok: true };

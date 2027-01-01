@@ -40,7 +40,7 @@
       sendResponse({ ok: true });
       return;
     }
-    if (message && message.type === "watch" && !beat) beat = setInterval(tell, BEAT_MS);
+    if (message && (message.type === "watch" || message.type === "activate") && !beat) beat = setInterval(tell, BEAT_MS);
     if (message && message.type === "deactivate") rest();
     channel.port1.postMessage(message);
   });

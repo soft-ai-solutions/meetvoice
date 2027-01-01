@@ -39,6 +39,7 @@ function offscreen({ missingPacks, denyMicrophone = false, prepare = async () =>
   };
   const translator = fakeTranslator(missingPacks);
   const getUserMedia = mock.fn(async (constraints) => {
+    if (device.isSlow) await settle(5);
     if (device.isDenied && !isTab(constraints)) throw Object.assign(new Error("denied"), { name: "NotAllowedError" });
     const track = { stop: () => { track.isStopped = true; }, addEventListener: (_type, listener) => { track.end = listener; } };
     streams[isTab(constraints) ? "tab" : "mic"] = track;
@@ -272,4 +273,78 @@ test("unknown messages are refused, and a mute before any session is harmless", 
   const work = offscreen();
   assert.deepEqual(await work.handle({ type: "nothing" }), { ok: false });
   assert.deepEqual(await work.handle({ type: "mute", muted: true }), { ok: true });
+});
+
+test("a sentence for the old language is not sent after the change", async () => {
+  const work = offscreen();
+  await work.attach();
+  await settle();
+  let finish = null;
+  work.voice.speech.mock.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+  await work.handle({ type: "feed", channel: "mic", samples: work.speech });
+  await settle(30);
+  await work.handle({ type: "settings", settings: { ...SETTINGS, theirLanguage: "de" } });
+  await settle();
+  assert.equal(work.of("voice-ready").length, 2, "the new language is already on the line");
+  finish(new Int16Array([5, -5]));
+  await settle(30);
+  assert.deepEqual(work.of("to-meet").filter(({ payload }) => payload.type === "enqueueOutbound"), []);
+});
+
+test("quick changes one after another leave one microphone open, or none", async () => {
+  for (const [last, open] of [[{ voice: "male" }, 1], [{ speakOut: false }, 0]]) {
+    const work = offscreen();
+    const tracks = [];
+    await work.attach({ speakOut: false });
+    await settle();
+    const change = (settings) => work.handle({ type: "settings", settings: { ...SETTINGS, ...settings } });
+    await Promise.all([change({}), change(last)]);
+    await settle();
+    for (const { result } of work.getUserMedia.mock.calls.slice(1)) tracks.push(...(await result).getTracks());
+    assert.equal(tracks.filter(({ isStopped }) => !isStopped).length, open);
+  }
+});
+
+test("their translated caption stays when only the voice fails", async () => {
+  const work = offscreen();
+  await work.attach();
+  await settle();
+  work.voice.speech.mock.mockImplementation(async () => { throw new Error("gpu lost"); });
+  await work.handle({ type: "feed", channel: "tab", samples: work.speech });
+  await settle(30);
+  assert.equal(work.of("to-meet").at(-1).payload.text, "words en (tr)");
+});
+
+test("a sentence on its way is still heard after a change that leaves the languages alone, unless the user mutes", async () => {
+  for (const [isMuted, sent] of [[false, 1], [true, 0]]) {
+    const work = offscreen();
+    await work.attach();
+    await settle();
+    let finish = null;
+    work.voice.speech.mock.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+    await work.handle({ type: "feed", channel: "mic", samples: work.speech });
+    await settle(30);
+    await work.handle({ type: "settings", settings: { ...SETTINGS, readAloud: false } });
+    await settle();
+    if (isMuted) for (const muted of [true, false]) await work.handle({ type: "mute", muted });
+    finish(new Int16Array([5, -5]));
+    await settle(30);
+    assert.equal(work.of("to-meet").filter(({ payload }) => payload.type === "enqueueOutbound").length, sent);
+  }
+});
+
+test("a microphone that is unplugged during a change leaves one open, or none", async () => {
+  for (const [last, open] of [[{ microphone: "headset" }, 1], [{ speakOut: false }, 0]]) {
+    const work = offscreen();
+    await work.attach();
+    await settle();
+    // A browser needs a moment to open a microphone.
+    work.device.isSlow = true;
+    work.streams.mic.end();
+    await work.handle({ type: "settings", settings: { ...SETTINGS, ...last } });
+    await settle(30);
+    const tracks = [];
+    for (const { result } of work.getUserMedia.mock.calls.slice(2)) tracks.push(...(await result).getTracks());
+    assert.equal(tracks.filter(({ isStopped }) => !isStopped).length, open);
+  }
 });

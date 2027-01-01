@@ -276,3 +276,26 @@ test("the end of a call is noticed without a microphone, and when Meet closes it
   assert.equal(late.reports.at(-1).ended, false);
   await settle();
 });
+
+test("a sentence that is ready before the first click does not keep that click from wiring the voice", () => {
+  const { command, own, player, press, sender, speech, window } = call({ hasBeenActive: false });
+  command({ type: "activate" });
+  speech();
+  assert.equal(sender.wire, own);
+  window.navigator.userActivation.hasBeenActive = true;
+  press();
+  assert.ok(player.track);
+  assert.equal(sender.wire, player.track);
+});
+
+test("a voice that is switched on after the stop still tells about the call, so the worker can answer", () => {
+  const { command, own, player, reports, sender } = call();
+  command({ type: "watch" });
+  command({ type: "deactivate" });
+  const told = reports.length;
+  command({ type: "activate" });
+  assert.equal(sender.wire, player.track);
+  assert.equal(reports.length, told + 1);
+  command({ type: "deactivate" });
+  assert.equal(sender.wire, own);
+});

@@ -302,3 +302,32 @@ test("the listening flag is stored for the popup and cleared on stop", async () 
   await stopSession(api);
   assert.equal(api.session[LISTENING_KEY], undefined);
 });
+
+test("someone who never changed a choice gets the languages both pages show", async () => {
+  const api = fakeChrome();
+  api.i18n.getUILanguage = () => "tr";
+  await startSession({ tabId: 7 }, api);
+  const { settings } = api.runtime.sendMessage.mock.calls[0].arguments[0];
+  assert.deepEqual([settings.myLanguage, settings.theirLanguage], ["tr", "en"]);
+});
+
+test("a stop while the start is under way leaves nothing that listens", async () => {
+  const api = fakeChrome();
+  api.offscreen.createDocument.mock.mockImplementation(async () => {
+    await stopSession(api);
+    api.documentOpen = true;
+  });
+  await startSession({ tabId: 7 }, api);
+  assert.equal(api.session[SESSION_KEY], undefined);
+  assert.equal(api.documentOpen, false);
+});
+
+test("a stop that interrupts the start is not called a problem", async () => {
+  const api = fakeChrome();
+  api.runtime.sendMessage.mock.mockImplementation(async () => {
+    await stopSession(api);
+    throw new Error("The message port closed before a response was received.");
+  });
+  assert.equal((await startSession({ tabId: 7 }, api)).ok, true);
+  assert.equal(api.session[SESSION_KEY], undefined);
+});

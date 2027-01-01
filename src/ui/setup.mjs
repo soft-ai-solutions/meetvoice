@@ -1,7 +1,7 @@
 // The setup page: choose, press one button, done. The same page holds the settings later.
 // One click starts everything: the speech models, the translation and the microphone question.
 
-import { DEFAULT_MICROPHONE, loadSettings, needsVoice, saveSettings } from "../settings.mjs";
+import { DEFAULT_MICROPHONE, SETTINGS_KEY, loadSettings, needsVoice, saveSettings } from "../settings.mjs";
 import { bindChoices } from "./choices.mjs";
 import { localizeDocument, t, uiLocale } from "./i18n.mjs";
 import { createPicker } from "./picker.mjs";
@@ -128,7 +128,7 @@ export async function openSetup({ doc, api, packs, models, microphone, disk }) {
     // Asks the browser not to clear the files when the disk gets full. It may say no.
     await disk.persist().catch(() => false);
     await work(onProgress);
-  }, (error) => error.problem || "downloadFailed");
+  }, (error) => error.problem || (error.name === "QuotaExceededError" ? "noSpace" : "downloadFailed"));
 
   const downloadModels = () => download("models", (onProgress) => models.prepare({ withVoice: needsVoice(state.settings), onProgress }));
   const downloadTranslation = () => download("translation", (onProgress) => packs.download(state.settings, onProgress));
@@ -149,6 +149,13 @@ export async function openSetup({ doc, api, packs, models, microphone, disk }) {
   }
   const choices = bindChoices(doc, choose);
   choices.show(state.settings);
+  // The small window can change the same choices while this page is open.
+  api.storage.onChanged.addListener(async (changes, area) => {
+    if (area !== "local" || !changes[SETTINGS_KEY]) return;
+    state.settings = await loadSettings(local, uiLocale());
+    choices.show(state.settings);
+    await look();
+  });
   microphone.onChange(look);
   const [shortcut] = await api.commands.getAll();
   if (shortcut && shortcut.shortcut) at("shortcut").textContent = t("shortcutHint", shortcut.shortcut);

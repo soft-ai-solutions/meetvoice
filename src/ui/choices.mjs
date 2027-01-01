@@ -7,7 +7,11 @@ import { chooseLanguage } from "./state.mjs";
 
 export function bindChoices(doc, onChange) {
   let settings = null;
-  const change = (next) => onChange({ ...settings, ...next });
+  // Remembered at once: the next click may come before this one is saved and shown.
+  const change = (next) => {
+    settings = { ...settings, ...next };
+    return onChange(settings);
+  };
   const options = languageList(uiLocale());
   const pickers = Object.fromEntries([...doc.querySelectorAll("[data-language]")].map((field) => {
     const side = field.dataset.language;

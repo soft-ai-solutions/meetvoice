@@ -207,7 +207,7 @@ export function fakeChrome({ url = "https://meet.google.com/abc-defg-hij", hello
       setBadgeBackgroundColor: async () => undefined,
     },
     commands: { getAll: async () => [{ name: "_execute_action", shortcut: "Alt+Shift+M" }] },
-    i18n: { getMessage: (key) => `[${key}]` },
+    i18n: { getMessage: (key) => `[${key}]`, getUILanguage: () => "en" },
     runtime: {
       sendMessage: mock.fn(async () => attach),
       openOptionsPage: mock.fn(async () => undefined),

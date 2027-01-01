@@ -228,3 +228,21 @@ test("a browser that cannot do it sees one sentence and no controls", async () =
   assert.equal(doc.getElementById("intro").textContent, word("unsupported"));
   assert.equal(doc.getElementById("setup").isShown, false);
 });
+
+test("a choice made in the small window is not undone by this page", async () => {
+  const { api, doc } = await setup({ has: { ears: true, voice: true }, packMegabytes: 0, mic: "granted" });
+  await api.storage.local.set({ [SETTINGS_KEY]: { ...SETTINGS, theirLanguage: "de" } });
+  await settle();
+  await doc.querySelector("[data-voice=male]").click();
+  assert.deepEqual(api.local[SETTINGS_KEY], { ...SETTINGS, theirLanguage: "de", voice: "male" });
+});
+
+test("a disk that gets full during the download is called by its name", async () => {
+  const { at, part } = await setup({
+    has: { ears: true, voice: true },
+    mic: "granted",
+    download: async () => { throw Object.assign(new Error("full"), { name: "QuotaExceededError" }); },
+  });
+  await at("main").click();
+  assert.deepEqual(part("translation"), ["problem", word("noSpace", 44)]);
+});

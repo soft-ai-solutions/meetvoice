@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.2] - 2027-01-01
+
+- The languages shown at the first start are the ones used, and of two quick choices both are kept.
+- Changing the voice, or "Read to me", no longer drops a sentence that is on its way.
+- One microphone at a time, also when a headset is unplugged during a call. After a stop your own voice is always back in the call.
+- Sound that arrives only in the right channel is heard, and noise after silence no longer counts as endless speech.
+- A model file that arrived broken is refused, and only that model is downloaded again. A full disk is called a full disk.
+- The language search finds words typed without their accents.
+
 ## [1.0.1] - 2026-12-28
 
 - The script for the Meet page has a file name that Microsoft Edge Add-ons accepts. Nothing changes in use.

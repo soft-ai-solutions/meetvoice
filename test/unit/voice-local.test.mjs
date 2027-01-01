@@ -285,3 +285,47 @@ test("files of models that are no longer used give their space back", async () =
   assert.equal(await dropOldModels("webgpu", caches), 2);
   assert.deepEqual(caches.urls, [weights("asr", "webgpu"), voiceUrl("male", "webgpu")]);
 });
+
+test("weights the browser did not keep are noticed before the setup page says ready", async () => {
+  const { id, revision } = MODELS.asr.wasm;
+  const url = `${HUB}/${id}/resolve/${revision}/onnx/encoder_model_quantized.onnx`;
+  for (const isKept of [true, false]) {
+    const fake = fakeLib();
+    const caches = fakeCaches();
+    const voice = createLocalVoice({ lib: fake.lib, device: "wasm", caches, canDownload: true, fetchImpl: fetchImpl() });
+    await fake.env.fetch(url);
+    if (isKept) caches.urls.push(url);
+    const prepared = voice.prepare({ withVoice: false });
+    if (isKept) await prepared;
+    else await assert.rejects(prepared, { problem: "noSpace" });
+  }
+});
+
+test("a file that cannot be read is forgotten, the other model and a cut connection keep theirs", async () => {
+  const asr = weights("asr", "wasm");
+  const files = [asr, weights("tts", "wasm"), voiceUrl("female", "wasm"), voiceUrl("male", "wasm")];
+  const broken = [new SyntaxError("Unexpected token '<'"), new Error("protobuf parsing failed"), new RangeError("byte length of Float32Array should be a multiple of 4")];
+  for (const [task, error, left] of [
+    ...broken.map((one) => ["text-to-speech", one, [asr]]),
+    ["automatic-speech-recognition", broken[1], files.slice(1)],
+    ["text-to-speech", new TypeError("network error"), files],
+  ]) {
+    const { lib } = fakeLib();
+    const { pipeline } = lib;
+    lib.pipeline = async (asked, ...rest) => {
+      if (asked === task) throw error;
+      return pipeline(asked, ...rest);
+    };
+    const caches = fakeCaches([...files]);
+    await assert.rejects(createLocalVoice({ lib, device: "wasm", caches, canDownload: true }).prepare(), error);
+    assert.deepEqual(caches.urls, left);
+  }
+});
+
+test("the page of a network filter is never kept as a voice", async () => {
+  const { lib } = fakeLib();
+  const caches = fakeCaches([weights("asr", "wasm")]);
+  const page = async () => new Response("<p>no</p>...", { headers: { "content-type": "text/html; charset=utf-8" } });
+  await assert.rejects(createLocalVoice({ lib, device: "wasm", caches, canDownload: true, fetchImpl: page }).prepare(), /not a model file/);
+  assert.deepEqual(caches.urls, [weights("asr", "wasm")]);
+});

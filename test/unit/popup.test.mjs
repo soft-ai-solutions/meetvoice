@@ -210,3 +210,9 @@ test("preparing shows itself while the models load", async () => {
   assert.equal(text("lines-empty"), null);
   assert.equal(at("stop").isShown, true);
 });
+
+test("two quick choices are both kept", async () => {
+  const { api, doc } = await popup();
+  await Promise.all(["speakOut", "readAloud"].map((name) => doc.querySelector(`[data-switch=${name}]`).click()));
+  assert.deepEqual(api.local[SETTINGS_KEY], { ...SETTINGS, speakOut: false, readAloud: false });
+});

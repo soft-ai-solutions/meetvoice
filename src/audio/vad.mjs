@@ -44,6 +44,9 @@ export function createVad(options = {}) {
   let pending = new Int16Array(0); // partial frame
   let open = false; // a sentence was cut and has not ended yet
   let quietSinceCut = 0;
+  // The level of a very quiet room. A floor that sank to zero in digital silence would never rise
+  // again, and one that stayed much higher would take a quiet speaker for noise.
+  const noiseFloor = amplitude / 20;
   let noise = amplitude / 3;
 
   function append(frame) {
@@ -109,7 +112,7 @@ export function createVad(options = {}) {
     // Background floor, a minimum follower: it drops at once to quieter frames and rises
     // slowly (about 7 s to follow a steady fan or hum). Gaps between syllables keep it
     // near the true floor while someone talks, so speech never raises it much.
-    if (level < noise) noise = noise * 0.7 + level * 0.3;
+    if (level < noise) noise = Math.max(noiseFloor, noise * 0.7 + level * 0.3);
     else noise = Math.min(level, noise * 1.005);
     if (!speech && length === 0) {
       // Quiet with no open segment: maybe close a sentence that was cut mid-way.

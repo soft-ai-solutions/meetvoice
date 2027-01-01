@@ -422,11 +422,31 @@ export async function runExtensionE2e({ browser = { name: "chromium", channel: "
     // Muted in Meet is muted here.
     await meet.evaluate(() => { window.meet.micTrack.enabled = false; });
     await waitFor(async () => (await sendFromExtension(extPage, { type: "session-status" })).muted === true, "Meet's mute did not arrive");
-    await waitToHear("silence", "muted in Meet, and still heard");
+    // The voice was cut in the middle of a sentence. What the connection had already taken may still arrive for a
+    // moment, and a gap between two words is not silence: only a whole quiet second is.
+    const tail = await meet.evaluate(async (limit) => {
+      const { heard } = window.meet;
+      const muted = performance.now();
+      for (;;) {
+        const begun = performance.now();
+        heard.loudest = 0;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        if (heard.loudest < 0.01) return Math.round(begun - muted);
+        if (begun - muted > limit) return null;
+      }
+    }, 5000);
+    assert.notEqual(tail, null, "muted in Meet, and still heard");
+    // What this side itself puts on the line, whatever the other side still has in its buffer.
+    const energySent = () => meet.evaluate(async () => [...(await window.meet.pc.getStats()).values()]
+      .find(({ type, kind }) => type === "media-source" && kind === "audio").totalAudioEnergy);
     await forget();
+    const energyBefore = await energySent();
     await sendFromExtension(extPage, { type: "to-meet", tabId: meetTabId, payload: { type: "enqueueOutbound", pcm: outbound } });
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    assert.ok(await meet.evaluate(() => window.meet.heard.loudest) < 0.01, "nothing is sent while muted in Meet");
+    assert.equal(await energySent(), energyBefore, "nothing leaves this computer while muted in Meet");
+    const leaked = await meet.evaluate(() => window.meet.heard.loudest);
+    assert.ok(leaked < 0.01, `nothing is sent while muted in Meet, heard ${leaked}`);
+    console.log(`muted: quiet after ${tail} ms, then nothing new (${leaked.toFixed(4)})`);
     await meet.evaluate(() => { window.meet.micTrack.enabled = true; });
     await waitFor(async () => (await sendFromExtension(extPage, { type: "session-status" })).muted === false, "Meet's unmute did not arrive");
 

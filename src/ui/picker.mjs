@@ -1,7 +1,9 @@
 // A list with a search field (without words.search, a short list that needs none). It opens under its button and pushes the page down, so it
 // never covers anything. One arrow-key pattern for mouse, touch, keyboard and screen reader.
 
-const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+  // Letters of their own, which people still type without the mark.
+  .replace(/[ıłđ]/g, (letter) => ({ ı: "i", ł: "l", đ: "d" })[letter]);
 
 /** Languages whose name (for the reader, or their own) or code matches. Names that start with it come first. */
 export function matching(options, query) {

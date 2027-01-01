@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import vm from "node:vm";
 
 import { schedulePcm24 } from "../../src/audio/play.mjs";
 import { createChannelPumps, microphoneConstraints, openMicrophone, openTab } from "../../src/session/capture.mjs";
+import { read } from "./helpers.mjs";
 
 test("48 kHz speech plus 0.6 s of silence becomes one final 16 kHz segment, with mic activity", async () => {
   const heard = [];
@@ -118,4 +120,15 @@ test("the chosen microphone is asked for, and another one may take its place whe
   microphone.close();
   assert.equal(track.isStopped, true);
   assert.deepEqual(connections.at(-1), ["source", null]);
+});
+
+test("the worklet hears both sides of a stereo sound", () => {
+  let Processor = null;
+  const blocks = [];
+  vm.runInNewContext(read("extension/capture-worklet-entry.mjs"), {
+    AudioWorkletProcessor: class { port = { postMessage: (block) => blocks.push(block) }; },
+    registerProcessor: (_name, made) => { Processor = made; },
+  });
+  new Processor().process([[new Float32Array(128), new Float32Array(128).fill(0.5)]]);
+  assert.equal(blocks[0].pcm[0], Math.round(0.25 * 32767));
 });

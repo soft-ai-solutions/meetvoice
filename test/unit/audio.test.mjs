@@ -136,3 +136,19 @@ test("energy at the default amplitude is not speech", () => {
   assert.deepEqual(vad.push(msOf(80, 200)), []);
   assert.deepEqual(vad.push(msOf(700, 0)), []);
 });
+
+test("steady noise after a minute of digital silence is learned as fast as at the start", () => {
+  const vad = createVad();
+  vad.push(new Int16Array(16000 * 60));
+  const fan = () => msOf(100, 0).fill(400).map((v, k) => (k % 2 ? v : -v));
+  for (let i = 0; i < 200; i += 1) vad.push(fan());
+  assert.equal(vad.active, false);
+});
+
+test("a quiet voice without a gap is not taken for noise after digital silence", () => {
+  const vad = createVad();
+  vad.push(new Int16Array(16000));
+  const voice = new Int16Array(16000 * 4).map((_, k) => (k % 2 ? 300 : -300));
+  const cut = [...vad.push(voice), ...vad.push(new Int16Array(16000))];
+  assert.ok(cut.reduce((sum, { samples }) => sum + samples.length, 0) >= voice.length);
+});

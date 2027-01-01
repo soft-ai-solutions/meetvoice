@@ -52,6 +52,10 @@ test("a search finds the reader's name, the own name and the code, without accen
   assert.equal(found("deutsch")[0], "de");
   assert.equal(found("ispanyolca")[0], "es", "dotted capital İ");
   assert.equal(found("turk")[0], "tr");
+  assert.equal(found("fransizca")[0], "fr", "dotless ı typed as i");
+  assert.equal(found("FRANSIZCA")[0], "fr", "capitals");
+  const polish = languageList("pl");
+  assert.equal(matching(polish, "wloski")[0].value, "it", "ł typed as l");
   assert.equal(found("日本")[0], "ja");
   assert.equal(found(" fr ")[0], "fr");
   assert.deepEqual(found("klingon"), []);

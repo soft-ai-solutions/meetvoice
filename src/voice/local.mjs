@@ -13,6 +13,7 @@ const MAX_CODE_POINTS = 600;
 const MAX_CHUNK = 300;
 const MAX_CHUNK_DENSE = 120; // Korean and Japanese
 const OUTPUT_RATE = 24000;
+const WEIGHTS = /\.(onnx|onnx_data|bin)$/;
 // Whisper writes these for music, noise, or silence. They are not speech.
 const NON_SPEECH = /\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|♪+/g;
 
@@ -120,6 +121,7 @@ export function createLocalVoice({
   if (!lib || typeof lib.pipeline !== "function") throw new Error("speech model library missing");
   const { env } = lib;
   let isIncomplete = false;
+  const downloaded = new Set();
 
   // The library asks for some files without the commit they are pinned to: every address is pinned here.
   async function request(address, options) {
@@ -129,11 +131,17 @@ export function createLocalVoice({
       if (String(address).startsWith(getURL("ort/"))) return fetchImpl(address, options);
       throw new Error(`not a file of MeetVoice: ${address}`);
     }
-    if (canDownload) return fetchImpl(url, options);
+    if (canDownload) {
+      const response = await fetchImpl(url, options);
+      // A network filter answers with a page of its own. It must not be kept as a model.
+      if (response.ok && /html/i.test(response.headers.get("content-type") || "")) throw new Error(`not a model file: ${url}`);
+      if (response.status === 200 && WEIGHTS.test(url)) downloaded.add(url);
+      return response;
+    }
     const stored = await (await caches.open(MODEL_CACHE)).match(url);
     if (stored) return stored;
     // Some files do not exist for every model, and the library asks for them all the same.
-    if (/\.(onnx|onnx_data|bin)$|\/config\.json$/.test(url)) isIncomplete = true;
+    if (WEIGHTS.test(url) || url.endsWith("/config.json")) isIncomplete = true;
     return new Response(null, { status: 404 });
   }
 
@@ -216,6 +224,13 @@ export function createLocalVoice({
     return parts.length ? joined(parts) : { code: "empty" };
   }
 
+  async function forget(kind) {
+    const cache = await caches.open(MODEL_CACHE);
+    for (const request of await cache.keys()) {
+      if (request.url.includes(`/${modelFor(kind, device).id}/`)) await cache.delete(request);
+    }
+  }
+
   // Download (or load from cache) every needed model with combined progress, then run each once
   // so a broken file is found here, and the first sentence of a call does not wait.
   async function prepare({ withVoice = true, onProgress } = {}) {
@@ -231,20 +246,27 @@ export function createLocalVoice({
       const total = Math.max(expected, add(totals.values()));
       if (typeof onProgress === "function") onProgress(Math.min(0.99, add(loaded.values()) / total));
     };
+    let kind = "asr";
     try {
       const recognizer = await asr();
       await recognizer(new Float32Array(16000), { task: "transcribe", language: "english" });
       if (withVoice) {
+        kind = "tts";
         await Promise.all(Object.keys(VOICES).map(timbre));
         await speech({ text: "hello", language: "en" });
       }
     } catch (error) {
+      // A file that cannot be read must not stay: the next try would find it again. The other model is whole.
+      if (canDownload && (error instanceof SyntaxError || /protobuf|multiple of 4/i.test(String(error)))) await forget(kind);
       if (!isIncomplete) throw error;
       isIncomplete = false;
       throw Object.assign(new Error("model files are missing", { cause: error }), { code: "modelsMissing" });
     } finally {
       progress = null;
     }
+    // On a full disk the library only logs that a file was not kept. The next call would miss it.
+    const kept = new Set((await (await caches.open(MODEL_CACHE)).keys()).map(({ url }) => pinnedUrl(url, device)));
+    if ([...downloaded].some((url) => !kept.has(url))) throw Object.assign(new Error("model files were not kept"), { problem: "noSpace" });
     if (typeof onProgress === "function") onProgress(1);
     return { ok: true, device };
   }

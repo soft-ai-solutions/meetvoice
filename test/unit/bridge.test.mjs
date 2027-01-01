@@ -90,3 +90,12 @@ test("an extension that is updated or removed in the middle of a call gives Meet
   assert.deepEqual({ ...toPage.at(-1) }, { type: "deactivate" });
   assert.equal(isBeating(), false, "and it is not asked again");
 });
+
+test("a voice that is switched on after the stop is told about until the worker answers", () => {
+  const { beat, fromPage, isBeating, receive, sendMessage } = bridge();
+  for (const type of ["watch", "deactivate", "activate"]) receive({ type });
+  assert.equal(isBeating(), true);
+  fromPage({ type: "call", muted: false, ended: false });
+  beat();
+  assert.equal(sendMessage.mock.calls.length, 2);
+});

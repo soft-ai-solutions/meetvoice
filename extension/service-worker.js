@@ -13,6 +13,9 @@ const BADGE_COLOR = "#0f766e";
 
 const quiet = (sent) => Promise.resolve(sent).catch(() => undefined);
 
+// Until a choice is saved it follows the browser's language, as on both pages.
+const loadChoice = (api) => loadSettings(api.storage.local, api.i18n.getUILanguage());
+
 const readSession = async (api) => (await api.storage.session.get(SESSION_KEY))[SESSION_KEY] || null;
 
 // One change at a time: "ready", "muted" and the answer to the start arrive close together.
@@ -50,6 +53,8 @@ export const recordListening = (listening, api, now = Date.now()) =>
 
 // The start that is under way. A second click gets the same answer.
 let starting = null;
+// Grows with every stop, so a start can tell that it was stopped.
+let stops = 0;
 
 /** What the popup shows. A session whose work has vanished is cleaned up, so Meet gets its microphone back. */
 export async function sessionStatus(api) {
@@ -65,6 +70,7 @@ const isAlive = async (api) => Boolean(starting) || api.offscreen.hasDocument();
 // Meet gets its own microphone back first, then capture and translation stop.
 // problem: why it ended by itself. The user looks at the call then, so the call says it too.
 export async function stopSession(api, problem = null) {
+  stops += 1;
   const session = await readSession(api);
   if (session) {
     await quiet(api.tabs.sendMessage(session.tabId, { type: "deactivate" }));
@@ -92,11 +98,12 @@ async function start({ tabId }, api) {
   if (!isCallUrl(tab.url)) return { ok: false, problem: "problemNoCall" };
   // A tab that is already captured cannot be captured again. Start from a clean state.
   await stopSession(api);
+  const before = stops;
   await api.storage.session.remove([LINES_KEY, PROBLEM_KEY]);
   const hello = await quiet(api.tabs.sendMessage(tabId, { type: "hello" }));
   if (!hello || !hello.ok) return { ok: false, problem: "problemReload" };
 
-  const settings = await loadSettings(api.storage.local);
+  const settings = await loadChoice(api);
   const models = (await api.storage.local.get(MODELS_KEY))[MODELS_KEY];
   const { speakOut, readAloud } = settings;
   await changeSession(api, () => ({ tabId, state: "preparing", mic: false, muted: false, speakOut, readAloud }));
@@ -118,11 +125,16 @@ async function start({ tabId }, api) {
       device: models && models.device,
     });
     if (!attached || !attached.ok) throw new Error((attached && attached.error) || "offscreen document");
-    await changeSession(api, (session) => session && { ...session, mic: attached.mic === true });
+    const session = await changeSession(api, (now) => now && { ...now, mic: attached.mic === true });
+    // Stopped in the meantime: the document that was made after that must not go on listening.
+    if (!session) await stopSession(api);
     return { ok: true, mic: attached.mic === true, audio: attached.audio };
   } catch (error) {
-    console.warn("MeetVoice:", error);
+    const isStopped = stops !== before;
     await stopSession(api);
+    // What the user asked for is not a problem.
+    if (isStopped) return { ok: true, mic: false };
+    console.warn("MeetVoice:", error);
     return { ok: false, problem: "problemStart" };
   }
 }
@@ -149,7 +161,7 @@ async function releaseMeet({ tabId }, api) {
 export async function settingsChanged(api) {
   if (starting) await quiet(starting);
   if (!(await readSession(api))) return;
-  const settings = await loadSettings(api.storage.local);
+  const settings = await loadChoice(api);
   const { speakOut, readAloud } = settings;
   const session = await changeSession(api, (now) => now && { ...now, state: "preparing", speakOut, readAloud });
   if (!session) return;
@@ -189,7 +201,7 @@ export async function callStatus({ muted, ended }, sender, api) {
 export async function voiceFailed({ problem }, api, caches = globalThis.caches) {
   if (problem === "problemModels") {
     const { local } = api.storage;
-    const { ok } = await modelsReady({ storage: local, caches, withVoice: needsVoice(await loadSettings(local)) });
+    const { ok } = await modelsReady({ storage: local, caches, withVoice: needsVoice(await loadChoice(api)) });
     if (ok) await local.remove(MODELS_KEY);
   }
   await stopSession(api, problem);

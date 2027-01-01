@@ -187,7 +187,8 @@
 
   function enqueueOutbound(pcm) {
     const samples = toSamples(pcm);
-    if (!samples.length || !syncGate()) return;
+    // Before the first gesture the others still hear Meet's own track.
+    if (!samples.length || !pageActivated() || !syncGate()) return;
     output();
     resumePlayer();
     play(samples);
@@ -226,6 +227,8 @@
       resumePlayer();
     }
     wireAll();
+    // Also when a stop came just before: the worker answers a call nobody translates with "deactivate".
+    if (!watchTimer) watch();
   }
 
   function deactivate() {
