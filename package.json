@@ -1,6 +1,6 @@
 {
   "name": "meetvoice",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Two-way speech translation for Google Meet, made on your own computer.",
   "homepage": "https://github.com/soft-ai-solutions/meetvoice",

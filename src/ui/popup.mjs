@@ -5,7 +5,7 @@ import { PROBLEM_KEY, SESSION_KEY } from "../session/keys.mjs";
 import { LINES_KEY, LISTENING_KEY } from "../session/lines.mjs";
 import { loadSettings, needsVoice, saveSettings } from "../settings.mjs";
 import { bindChoices } from "./choices.mjs";
-import { localizeDocument, t, uiLocale } from "./i18n.mjs";
+import { loadWords, localizeDocument, t, uiLocale } from "./i18n.mjs";
 import { isSupported, popupView } from "./state.mjs";
 import { createTranscript, isListening } from "./transcript.mjs";
 
@@ -24,6 +24,7 @@ const VIEWS = {
 const RELOAD = new Set(["problemReload", "problemStart"]);
 
 export async function openPopup({ doc, api, packsReady, modelsReady, close = () => {} }) {
+  await loadWords();
   localizeDocument(doc);
   const at = (id) => doc.getElementById(id);
   const { local, session: memory } = api.storage;

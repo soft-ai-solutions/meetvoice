@@ -5,6 +5,7 @@ import { LINES_KEY, LISTENING_KEY, mergeLine } from "../src/session/lines.mjs";
 import { PROBLEM_KEY, SESSION_KEY } from "../src/session/keys.mjs";
 import { isCallUrl, isMeetUrl } from "../src/session/meet.mjs";
 import { SETTINGS_KEY, loadSettings, needsVoice } from "../src/settings.mjs";
+import { loadWords, t } from "../src/ui/i18n.mjs";
 import { MODELS_KEY } from "../src/voice/models.mjs";
 import { modelsReady } from "../src/voice/ready.mjs";
 
@@ -14,6 +15,8 @@ const BADGE_COLOR = "#0f766e";
 const quiet = (sent) => Promise.resolve(sent).catch(() => undefined);
 
 // Until a choice is saved it follows the browser's language, as on both pages.
+/** A sentence for the call. The browser can lose the words of an extension: then they come from the package. */
+const word = async (api, key) => api.i18n.getMessage(key) || loadWords().then(() => t(key));
 const loadChoice = (api) => loadSettings(api.storage.local, api.i18n.getUILanguage());
 
 const readSession = async (api) => (await api.storage.session.get(SESSION_KEY))[SESSION_KEY] || null;
@@ -74,7 +77,7 @@ export async function stopSession(api, problem = null) {
   const session = await readSession(api);
   if (session) {
     await quiet(api.tabs.sendMessage(session.tabId, { type: "deactivate" }));
-    if (problem) await quiet(api.tabs.sendMessage(session.tabId, { type: "caption", text: `MeetVoice: ${api.i18n.getMessage(problem)}` }));
+    if (problem) await quiet(api.tabs.sendMessage(session.tabId, { type: "caption", text: `MeetVoice: ${await word(api, problem)}` }));
   }
   if (await api.offscreen.hasDocument()) await quiet(api.offscreen.closeDocument());
   await changeSession(api, () => null);
@@ -221,7 +224,7 @@ export async function relayToMeet({ tabId, payload }, api) {
   const session = await readSession(api);
   if (!payload || !session || session.tabId !== tabId) return false;
   const { key, ...message } = payload;
-  if (key) message.text = api.i18n.getMessage(key);
+  if (key) message.text = await word(api, key);
   await quiet(api.tabs.sendMessage(tabId, message));
   return true;
 }

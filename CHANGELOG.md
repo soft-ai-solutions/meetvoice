@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.3] - 2027-01-01
+
+- Right after installing or updating, Chrome, Edge and Brave can lose the texts of an extension until they are restarted. MeetVoice then showed internal names such as "running" instead of sentences. It now reads its own language files in that case, in every language.
+
 ## [1.0.2] - 2027-01-01
 
 - The languages shown at the first start are the ones used, and of two quick choices both are kept.

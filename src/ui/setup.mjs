@@ -3,7 +3,7 @@
 
 import { DEFAULT_MICROPHONE, SETTINGS_KEY, loadSettings, needsVoice, saveSettings } from "../settings.mjs";
 import { bindChoices } from "./choices.mjs";
-import { localizeDocument, t, uiLocale } from "./i18n.mjs";
+import { loadWords, localizeDocument, t, uiLocale } from "./i18n.mjs";
 import { createPicker } from "./picker.mjs";
 import { MEET_URL } from "./popup.mjs";
 import { isSupported, missingModelMegabytes, setupJobs } from "./state.mjs";
@@ -19,6 +19,7 @@ const percent = (fraction) => Math.round(Math.max(0, Math.min(1, Number(fraction
  * disk: navigator.storage
  */
 export async function openSetup({ doc, api, packs, models, microphone, disk }) {
+  await loadWords();
   localizeDocument(doc);
   const at = (id) => doc.getElementById(id);
   const { local } = api.storage;
